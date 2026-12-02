@@ -222,22 +222,23 @@
 
   @media (min-width:961px){.hero-text .btn{margin-top:26px}}
 
-/* ===== Halaman arsip Insights ===== */
-.ins-main{background:linear-gradient(rgba(15,34,57,.95),rgba(15,34,57,.985)),url('assets/bg-office.jpg') center/cover fixed;padding:150px 0 70px;min-height:100vh}
-.ins-col{max-width:1140px;margin:0 auto;padding:0 24px}
-.ins-eyebrow{color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;font-size:13px;font-weight:700}
-.ins-title{font-family:'Playfair Display',serif;color:#fff;font-size:46px;font-weight:600;margin:12px 0 10px}
-.ins-sub{color:#c6d2e0;font-size:17px;font-weight:300;max-width:640px;line-height:1.6;margin:0}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 26px}
-.chip{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#e9eff6;border-radius:999px;padding:8px 20px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+/* ===== Halaman arsip Insights (model referensi: band navy + area putih) ===== */
+.ins-band{background:linear-gradient(rgba(15,34,57,.93),rgba(15,34,57,.97)),url('assets/bg-office.jpg') center/cover;padding:160px 24px 62px;text-align:center}
+.ins-eyebrow{color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;font-size:15px;font-weight:700}
+.ins-name{font-family:'Playfair Display',serif;color:#fff;font-size:52px;font-weight:600;margin:12px 0 32px}
+.chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.chip{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.30);color:#fff;border-radius:999px;padding:10px 24px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
 .chip:hover{border-color:var(--gold);color:var(--gold)}
 .chip.on{background:var(--gold);border-color:var(--gold);color:#0f2239}
-.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.ins-grid .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden}
+.ins-white{background:#fff;padding:54px 0 86px}
+.ins-col{max-width:1140px;margin:0 auto;padding:0 24px}
+.ins-sub{color:#44566b;font-size:17px;font-weight:300;max-width:720px;line-height:1.65;margin:0 0 32px}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ins-grid .card{background:#fff;border:1px solid #e2e9f1;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(15,34,57,.07)}
 .ins-grid .card.hide{display:none}
-.ins-grid .card .date{color:#aebdd0;font-size:13px;padding:0 18px 16px}
-.ins-grid .card h3{padding-bottom:6px}
-@media(max-width:960px){.ins-main{padding-top:106px}.ins-title{font-size:32px}.ins-grid{grid-template-columns:repeat(2,1fr)}}
+.ins-grid .card h3{color:var(--navy);padding:18px 20px 4px}
+.ins-grid .card .date{color:#7d8fa3;font-size:13.5px;padding:0 20px 18px}
+@media(max-width:960px){.ins-band{padding-top:112px}.ins-name{font-size:34px}.ins-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.ins-grid{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -268,17 +269,20 @@
     <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
-<main class="ins-main">
+<main>
+<section class="ins-band">
+  <div class="ins-eyebrow" data-i18n="nav_insights">Insights</div>
+  <h1 class="ins-name">Andika Pratama Zaid</h1>
+  <div class="chips">
+    <button type="button" class="chip on" data-f="all" data-i18n="f_all">All</button>
+    <button type="button" class="chip" data-f="data" data-i18n="pill_data">Data</button>
+    <button type="button" class="chip" data-f="ai">AI</button>
+    <button type="button" class="chip" data-f="book" data-i18n="pill_book">Book</button>
+  </div>
+</section>
+<section class="ins-white">
   <div class="ins-col">
-    <div class="ins-eyebrow" data-i18n="nav_insights">Insights</div>
-    <h1 class="ins-title" data-i18n="ins_h">Insights</h1>
     <p class="ins-sub" data-i18n="ins_sub">Case studies and notes from my data projects and books: the case, the analysis, and the core insight behind each one.</p>
-    <div class="chips">
-      <button type="button" class="chip on" data-f="all" data-i18n="f_all">All</button>
-      <button type="button" class="chip" data-f="data" data-i18n="pill_data">Data</button>
-      <button type="button" class="chip" data-f="ai">AI</button>
-      <button type="button" class="chip" data-f="book" data-i18n="pill_book">Book</button>
-    </div>
     <div class="ins-grid">
       <article class="card" data-cat="data">
         <a href="insight-ecommerce.html">
@@ -382,6 +386,7 @@
       </article>
     </div>
   </div>
+</section>
 </main>
 <script>
 (function(){var chips=document.querySelectorAll('.chip');var cards=document.querySelectorAll('.ins-grid .card');chips.forEach(function(ch){ch.addEventListener('click',function(){chips.forEach(function(c){c.classList.remove('on')});ch.classList.add('on');var f=ch.getAttribute('data-f');cards.forEach(function(cd){cd.classList.toggle('hide',f!=='all'&&cd.getAttribute('data-cat')!==f)});});});})();
