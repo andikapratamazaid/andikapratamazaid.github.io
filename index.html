@@ -85,12 +85,12 @@
 
   /* ---------- Hero ---------- */
   .hero{position:relative;background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat;overflow:hidden}
-  .hero-in{display:flex;align-items:stretch;max-width:1340px;margin:0 auto;padding:104px 40px 0;min-height:560px}
-  .hero-photo{flex:0 0 31%;align-self:stretch}
+  .hero-in{display:flex;align-items:stretch;max-width:1340px;margin:0 auto;padding:92px 40px 0;min-height:470px}
+  .hero-photo{flex:0 0 25%;align-self:stretch}
   .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
-  .hero-text{flex:1;text-align:right;padding:0 0 60px 48px;align-self:flex-start}
-  .hero-name{color:var(--gold);font-size:30px;font-weight:500;margin-bottom:18px}
-  .hero-statement{font-family:'Playfair Display',serif;color:#fff;font-size:36px;line-height:1.35;font-weight:600}
+  .hero-text{flex:1;text-align:right;padding:0 0 40px 48px;align-self:flex-start}
+  .hero-name{color:var(--gold);font-size:24px;font-weight:500;margin-bottom:14px}
+  .hero-statement{font-family:'Playfair Display',serif;color:#fff;font-size:28px;line-height:1.32;font-weight:600}
   .btn{display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:#fff;font-weight:700;
        letter-spacing:.05em;text-transform:uppercase;font-size:17px;padding:15px 34px;border-radius:999px;
        transition:background .2s ease}
@@ -105,10 +105,10 @@
 
   /* ---------- About ---------- */
   .about{position:relative;background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat}
-  .about-in{display:flex;align-items:stretch;gap:56px;max-width:1240px;margin:0 auto;padding:88px 32px 0}
-  .about-text{flex:1;padding-bottom:88px}
-  .about-text p{color:#fff;font-size:20px;line-height:1.65;margin-bottom:26px;font-weight:400}
-  .about-photo{flex:0 0 38%;align-self:stretch}
+  .about-in{display:flex;align-items:stretch;gap:44px;max-width:1240px;margin:0 auto;padding:64px 32px 0}
+  .about-text{flex:1;padding-bottom:64px}
+  .about-text p{color:#fff;font-size:16.5px;line-height:1.6;margin-bottom:18px;font-weight:400}
+  .about-photo{flex:0 0 31%;align-self:stretch}
   .about-photo img{width:100%;height:100%;object-fit:contain;object-position:bottom center}
   .btn-outline{display:inline-flex;align-items:center;gap:10px;border:2px solid rgba(255,255,255,.75);color:#fff;
        font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:15px;padding:12px 28px;border-radius:999px;margin-top:8px}
@@ -209,6 +209,8 @@
     .hero-name{font-size:22px}
     .hero-statement{font-size:25px;line-height:1.38}
   }
+
+  @media (min-width:961px){.hero-text .btn{margin-top:26px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
