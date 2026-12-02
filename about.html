@@ -156,7 +156,7 @@
       <button type="button" class="search" id="searchBtn" aria-label="Search">
         <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
       </button>
-      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span aria-hidden="true">&#127760;</span><span class="cur" id="langCur">EN</span></button>
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langFlag" aria-hidden="true">&#127468;&#127463;</span><span class="cur" id="langCur">EN</span></button>
       <div class="lang-menu" id="langMenu" hidden>
         <button type="button" data-lang="id"><span class="flag">&#127470;&#127465;</span>Bahasa Indonesia</button>
         <button type="button" data-lang="en"><span class="flag">&#127468;&#127463;</span>English</button>
@@ -372,6 +372,7 @@ function apply(lang){
   document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
   var lbl={en:'EN',id:'ID',zh:'中文',ar:'AR'}[lang]||'EN';
   var cur=document.getElementById('langCur');if(cur)cur.textContent=lbl;
+  var fl=document.getElementById('langFlag');if(fl)fl.innerHTML=({en:'&#127468;&#127463;',id:'&#127470;&#127465;',zh:'&#127464;&#127475;',ar:'&#127480;&#127462;'})[lang]||'';
   document.querySelectorAll('#langMenu button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
   var si=document.getElementById('searchInput');
   if(si){si.placeholder=(lang==='en')?'Search...':((L[lang]&&L[lang].search_ph)||'Search...');}
