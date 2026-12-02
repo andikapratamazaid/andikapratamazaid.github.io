@@ -51,7 +51,8 @@
   .lang-menu button{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;border-radius:8px;color:#fff;font:500 14.5px 'Roboto',sans-serif;padding:9px 10px;cursor:pointer;text-align:start}
   .lang-menu button:hover{background:rgba(255,255,255,.08)}
   .lang-menu button.on{background:rgba(242,176,30,.18);color:var(--gold)}
-  .lang-menu .flag{font-size:17px;line-height:1}
+  .lang-menu .flag{width:22px;height:16px;object-fit:cover;border-radius:2px;flex:none}
+  .lang-btn img{width:22px;height:16px;object-fit:cover;border-radius:2px;display:block}
   @media (max-width:560px){.lang-btn .cur{display:none}}
   .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;transition:padding .3s ease}
   .header-in .logo img{height:42px;width:auto}
@@ -171,12 +172,12 @@
       <button type="button" class="search" id="searchBtn" aria-label="Search">
         <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
       </button>
-      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langFlag" aria-hidden="true">&#127468;&#127463;</span><span class="cur" id="langCur">EN</span></button>
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img id="langFlag" src="assets/flag-gb.png" alt="" width="22" height="16"><span class="cur" id="langCur">EN</span></button>
       <div class="lang-menu" id="langMenu" hidden>
-        <button type="button" data-lang="id"><span class="flag">&#127470;&#127465;</span>Bahasa Indonesia</button>
-        <button type="button" data-lang="en"><span class="flag">&#127468;&#127463;</span>English</button>
-        <button type="button" data-lang="zh"><span class="flag">&#127464;&#127475;</span>&#20013;&#25991;&#65288;&#26222;&#36890;&#35805;&#65289;</button>
-        <button type="button" data-lang="ar"><span class="flag">&#127480;&#127462;</span>&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; (&#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;&#1577;)</button>
+        <button type="button" data-lang="id"><img class="flag" src="assets/flag-id.png" alt="" width="22" height="16">Bahasa Indonesia</button>
+        <button type="button" data-lang="en"><img class="flag" src="assets/flag-gb.png" alt="" width="22" height="16">English</button>
+        <button type="button" data-lang="zh"><img class="flag" src="assets/flag-cn.png" alt="" width="22" height="16">&#20013;&#25991;&#65288;&#26222;&#36890;&#35805;&#65289;</button>
+        <button type="button" data-lang="ar"><img class="flag" src="assets/flag-sa.png" alt="" width="22" height="16">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; (&#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;&#1577;)</button>
       </div>
     </nav>
   </div>
@@ -359,7 +360,7 @@ function apply(lang){
   document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
   var lbl={en:'EN',id:'ID',zh:'中文',ar:'AR'}[lang]||'EN';
   var cur=document.getElementById('langCur');if(cur)cur.textContent=lbl;
-  var fl=document.getElementById('langFlag');if(fl)fl.innerHTML=({en:'&#127468;&#127463;',id:'&#127470;&#127465;',zh:'&#127464;&#127475;',ar:'&#127480;&#127462;'})[lang]||'';
+  var fl=document.getElementById('langFlag');if(fl)fl.src='assets/flag-'+({en:'gb',id:'id',zh:'cn',ar:'sa'})[lang]+'.png';
   document.querySelectorAll('#langMenu button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
   var si=document.getElementById('searchInput');
   if(si){si.placeholder=(lang==='en')?'Search...':((L[lang]&&L[lang].search_ph)||'Search...');}
