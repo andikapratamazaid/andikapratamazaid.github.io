@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f2239">
+<title>Which Claude Wrote This? Fingerprinting Five Language Models - Andika Pratama Zaid</title>
+<meta name="description" content="Official personal website of Andika Pratama Zaid, business development professional and founder from Indonesia.">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2239; --navy-dark:#0a1826; --cyan:#0f2239; --cyan-dark:#1b3a5c;
+    --gold:#f2b01e; --blue:#0f2239; --gray-bg:#eaeaea; --ink:#22303c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html{background:#0f2239}
+  body{font-family:'Roboto',sans-serif;color:var(--ink);background:#fff}
+  img{display:block;max-width:100%}
+  a{text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s ease,box-shadow .3s ease}
+  header.scrolled{background:var(--navy);box-shadow:0 6px 24px rgba(4,12,24,.35)}
+  header.scrolled .header-in{padding-top:8px;padding-bottom:8px}
+  nav button.search{background:none;border:0;cursor:pointer;padding:4px}
+  .search-overlay{position:fixed;inset:0;z-index:200;background:rgba(5,14,26,.97);display:flex;flex-direction:column;align-items:center;padding:110px 24px 40px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .search-overlay.open{opacity:1;pointer-events:auto}
+  .search-box{width:min(860px,100%);position:relative}
+  .search-box input{width:100%;box-sizing:border-box;background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:10px;color:#fff;font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,50px);text-align:center;padding:16px 58px 16px 18px;outline:none}
+  .search-box input::placeholder{color:rgba(255,255,255,.55)}
+  .search-close{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:36px;line-height:1;cursor:pointer;padding:6px}
+  .search-results{width:min(860px,100%);margin-top:26px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+  .search-results a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 18px;border-radius:10px;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+  .search-results a:hover{background:rgba(242,176,30,.16);border-color:rgba(242,176,30,.45)}
+  .search-results .t{font-size:17px;font-weight:500}
+  .search-results .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  .search-empty{color:#8fa6ba;text-align:center;padding:14px;font-size:16px}
+  body.no-scroll{overflow:hidden}
+  nav{position:relative}
+  .lang-btn{background:none;border:0;cursor:pointer;color:#fff;display:flex;align-items:center;gap:6px;padding:4px;font:600 13px 'Roboto',sans-serif}
+  .lang-menu{position:absolute;top:calc(100% + 12px);inset-inline-end:0;min-width:216px;background:#0d1d31;border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 16px 32px -12px rgba(0,0,0,.5);padding:6px;z-index:90}
+  .lang-menu button{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;border-radius:8px;color:#fff;font:500 14.5px 'Roboto',sans-serif;padding:9px 10px;cursor:pointer;text-align:start}
+  .lang-menu button:hover{background:rgba(255,255,255,.08)}
+  .lang-menu button.on{background:rgba(242,176,30,.18);color:var(--gold)}
+  .lang-menu .flag{width:22px;height:16px;object-fit:cover;border-radius:2px;flex:none}
+  .lang-btn img{width:22px;height:16px;object-fit:cover;border-radius:2px;display:block}
+  @media (max-width:560px){.lang-btn .cur{display:none}}
+  .search-label{display:none}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px 4px;flex-direction:column;justify-content:center;gap:5px}
+  .burger span{display:block;width:24px;height:2px;background:#fff;transition:transform .3s ease,opacity .3s ease}
+  header.nav-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.nav-open .burger span:nth-child(2){opacity:0}
+  header.nav-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  #preloader{position:fixed;inset:0;z-index:400;background:#0F2239;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
+  #preloader img{height:64px;width:auto;animation:plPulse 1.2s ease-in-out infinite}
+  @keyframes plPulse{0%,100%{opacity:.5}50%{opacity:1}}
+  #preloader.done{opacity:0;visibility:hidden}
+  #pageTrans{position:fixed;inset:0;z-index:390;background:#0F2239;opacity:0;pointer-events:none;transition:opacity .65s ease}
+  #pageTrans.on{opacity:1;pointer-events:auto}
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+  html.js .rv-l{transform:translateX(-38px)}
+  html.js .rv-r{transform:translateX(38px)}
+  html.js .rv.in{opacity:1;transform:none}
+  .hero-photo img{animation:heroZoom 2.8s ease-out 1s both;transform-origin:50% 100%}
+  @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
+  @media (prefers-reduced-motion:reduce){#preloader{display:none}#pageTrans{display:none}html.js .rv{opacity:1;transform:none;transition:none}}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;transition:padding .3s ease}
+  .header-in .logo img{height:42px;width:auto}
+  nav{display:flex;align-items:center;gap:42px}
+  nav a{color:#fff;font-size:15.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  nav a.active{color:var(--gold)}
+  nav a:hover{color:var(--gold)}
+  nav .search{color:#fff;display:flex}
+  nav .search svg{width:21px;height:21px;fill:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat;overflow:hidden}
+  .hero-in{display:flex;align-items:stretch;max-width:1140px;margin:0 auto;padding:84px 40px 0;min-height:460px}
+  .hero-photo{flex:0 0 30%;align-self:stretch}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .hero-text{flex:1;text-align:right;padding:0 0 48px 44px;align-self:flex-start}
+  .hero-name{color:var(--gold);font-size:34px;font-weight:400;margin-bottom:16px}
+  .hero-statement{font-family:'Playfair Display',serif;color:#fff;font-size:36px;line-height:1.33;font-weight:600;max-width:560px;margin-left:auto}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:#fff;font-weight:700;
+       letter-spacing:.05em;text-transform:uppercase;font-size:17px;padding:15px 34px;border-radius:999px;
+       transition:background .2s ease}
+  .btn:hover{background:var(--cyan-dark)}
+  .btn .tri{font-size:13px}
+  .hero .btn{margin-top:38px}
+
+  /* ---------- Cyan band ---------- */
+  .band{background:var(--cyan);padding:64px 24px 54px;text-align:center}
+  .band p{color:#fff;font-size:30px;line-height:1.45;font-weight:400;max-width:1020px;margin:0 auto}
+  .band .rule{width:64px;height:3px;background:var(--gold);margin:34px auto 0}
+
+  /* ---------- About ---------- */
+  .about{position:relative;background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat}
+  .about-in{display:flex;align-items:stretch;gap:40px;max-width:1140px;margin:0 auto;padding:72px 32px 0}
+  .about-text{flex:1;padding-bottom:72px}
+  .about-text p{color:#fff;font-size:18px;line-height:1.65;margin-bottom:20px;font-weight:400}
+  .about-photo{flex:0 0 33%;align-self:stretch}
+  .about-photo img{width:100%;height:100%;object-fit:contain;object-position:bottom center}
+  .btn-outline{display:inline-flex;align-items:center;gap:10px;border:2px solid rgba(255,255,255,.75);color:#fff;
+       font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:15px;padding:12px 28px;border-radius:999px;margin-top:8px}
+  .btn-outline:hover{background:rgba(255,255,255,.14)}
+
+  /* ---------- Insights ---------- */
+  .insights{background:var(--gray-bg);padding:78px 0 84px}
+  .insights h2{color:var(--blue);font-size:44px;font-weight:700;text-align:center;margin-bottom:52px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(16,42,67,.08);display:flex;flex-direction:column}
+  .card .thumb{position:relative;height:158px;overflow:hidden}
+  .card .thumb img{width:100%;height:100%;object-fit:cover}
+  .card .pill{position:absolute;left:14px;bottom:12px;background:var(--blue);color:#fff;font-size:13px;
+       font-weight:500;padding:5px 14px;border-radius:999px}
+  .card h3{color:var(--blue);font-size:20px;font-weight:500;line-height:1.4;padding:20px 20px 24px}
+  .card a{color:inherit}
+  .insights .more{text-align:center;margin-top:52px}
+
+  /* ---------- Let's Discuss ---------- */
+  .discuss{background:var(--navy-dark);padding:88px 24px;text-align:center}
+  .discuss h2{font-family:'Playfair Display',serif;color:#fff;font-size:44px;font-weight:600;margin-bottom:20px}
+  .discuss p{color:#c9d6e2;font-size:19px;line-height:1.6;max-width:720px;margin:0 auto 38px}
+  .discuss .row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .btn-wa{background:#22b358}
+  .btn-wa:hover{background:#1a8f47}
+  .social-row{display:flex;gap:18px;justify-content:center}
+  .icon-btn{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:background .2s ease,border-color .2s ease}
+  .icon-btn svg{width:27px;height:27px}
+  .icon-btn:hover{background:#1b3a5c;border-color:rgba(255,255,255,.75)}
+  .discuss .links{margin-top:34px;color:#8fa6ba;font-size:15px}
+  .discuss .links a{color:#c9d6e2;font-weight:500}
+  .discuss .links a:hover{color:var(--gold)}
+
+  /* ---------- Footer ---------- */
+  footer{background:#071626;padding:30px 40px}
+  .footer-in{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+  .footer-in .logo img{height:42px;width:auto}
+  footer p{color:#8fa6ba;font-size:14px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px){
+    .header-in{padding:10px 16px}
+    .header-in .logo img{height:32px}
+    nav{gap:16px}
+    nav a{font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
+    .header-in{padding:10px 12px}
+    .header-in .logo img{height:27px}
+    nav{gap:11px}
+    nav a{font-size:11.5px;padding:6px 0}
+    nav button.search{padding:6px 2px}
+    .lang-btn{padding:4px 2px}
+    .lang-btn img{width:20px;height:14px}
+    footer{padding:26px 20px}
+    .footer-in{flex-direction:column;gap:14px;text-align:center}
+    .footer-in .logo img{height:32px}
+    .hero-in{flex-direction:column-reverse;align-items:center;padding:96px 20px 0;min-height:0}
+    .hero-photo img{height:auto}
+    .about-photo img{height:auto}
+    .hero-text{text-align:center;padding:0 0 40px}
+    .hero-name{font-size:28px}
+    .hero-statement{font-size:29px}
+    .hero-photo{flex:none;width:min(78vw,320px)}
+    .band p{font-size:22px}
+    .about-in{flex-direction:column;padding:64px 20px 0;gap:36px}
+    .about-text{padding-bottom:0}
+    .about-text p{font-size:17px}
+    .about-photo{flex:none;width:min(84vw,360px);margin:0 auto}
+    .discuss{padding:64px 20px}
+    .discuss h2{font-size:34px}
+    .discuss p{font-size:17px;margin-bottom:30px}
+    .social-row{flex-wrap:wrap;gap:14px}
+    .icon-btn{width:56px;height:56px}
+    .icon-btn:active{background:#1b3a5c;border-color:var(--gold)}
+    .cards{grid-template-columns:1fr 1fr}
+    .insights h2{font-size:34px}
+  }
+  @media (max-width: 560px){
+    .cards{grid-template-columns:1fr}
+  }
+
+  @media (max-width: 960px){
+    .burger{display:flex}
+    nav{position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:8px 0 12px;box-shadow:0 18px 30px rgba(4,12,24,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease,visibility .3s ease}
+    header.nav-open nav{opacity:1;visibility:visible;transform:none}
+    nav a{font-size:15px;padding:12px 22px}
+    nav button.search{display:flex;align-items:center;gap:12px;width:100%;padding:12px 22px;color:#fff;font:500 15px 'Roboto',sans-serif;text-align:left}
+    .search-label{display:inline}
+    .lang-btn{padding:12px 22px;font-size:15px;justify-content:flex-start;width:100%}
+    .lang-menu{position:static;box-shadow:none;border:0;background:transparent;padding:2px 14px 6px;min-width:0}
+  }
+
+  @media (max-width: 960px){
+    .hero-in{position:relative;min-height:600px;padding:100px 22px 36px;align-items:center}
+    .hero-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,34,57,.02) 30%,rgba(15,34,57,.5) 58%,rgba(15,34,57,.82) 92%);z-index:1}
+    .hero-photo{position:absolute;top:54px;left:0;right:0;bottom:0;width:auto;margin:0;height:auto;z-index:0}
+    .hero-photo img{width:100%;height:100%;object-fit:contain;object-position:bottom center}
+    .hero-text{position:absolute;top:41%;left:20px;right:20px;z-index:2;padding-bottom:0;text-align:center}
+    .hero-name{font-size:22px}
+    .hero-statement{font-size:25px;line-height:1.38}
+  }
+
+  @media (min-width:961px){.hero-text .btn{margin-top:26px}}
+
+/* ===== Halaman artikel Insight ===== */
+.art-main{background:linear-gradient(rgba(15,34,57,.95),rgba(15,34,57,.985)),url('assets/bg-office.jpg') center/cover fixed;padding:148px 0 10px}
+.art-col{max-width:860px;margin:0 auto;padding:0 24px}
+.art-eyebrow{color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;font-size:13px;font-weight:700}
+.art-title{font-family:'Playfair Display',serif;color:#fff;font-size:42px;line-height:1.22;font-weight:600;margin:14px 0 10px}
+.art-meta{color:#aebdd0;font-size:14px;margin-bottom:28px}
+.art-hero img{width:100%;border-radius:14px;display:block}
+.art-body{margin-top:30px}
+.art-body p{color:#e9eff6;font-size:18px;line-height:1.78;margin:0 0 20px;font-weight:300}
+.art-body p strong{font-weight:600;color:#fff}
+.art-body h3{font-family:'Playfair Display',serif;color:#fff;font-size:25px;font-weight:600;margin:32px 0 12px}
+.art-fig{margin:30px 0}
+.art-fig img{width:100%;border-radius:12px;display:block;background:#fff}
+.art-fig figcaption{color:#aebdd0;font-size:13.5px;text-align:center;margin-top:10px}
+.art-links{border:1px solid rgba(242,176,30,.5);border-radius:14px;padding:24px 26px;margin:38px 0 8px;background:rgba(255,255,255,.03)}
+.art-links h3{font-family:'Playfair Display',serif;color:#fff;font-size:23px;margin:0 0 6px}
+.art-links p{color:#c6d2e0;font-size:15px;margin:0 0 8px}
+.al-btn{display:inline-block;background:var(--gold);color:#0f2239;padding:11px 22px;border-radius:999px;font-weight:700;font-size:15px;margin:10px 10px 0 0;text-decoration:none}
+.al-btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.art-back{display:inline-block;color:#c6d2e0;font-size:15px;margin:26px 0 6px;text-decoration:none}
+@media(max-width:960px){.art-main{padding-top:104px}.art-title{font-size:29px}.art-body p{font-size:16.5px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="preloader" aria-hidden="true"><img src="assets/logo-white.png" alt=""></div>
+<div id="pageTrans" aria-hidden="true"></div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#home"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <nav>
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="index.html#insights" class="active" data-i18n="nav_insights">Insights</a>
+      <button type="button" class="search" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span class="search-label" data-i18n="search_label">Search</span>
+      </button>
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img id="langFlag" src="assets/flag-gb.png" alt="" width="22" height="16"><span class="cur" id="langCur">EN</span></button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <button type="button" data-lang="id"><img class="flag" src="assets/flag-id.png" alt="" width="22" height="16">Bahasa Indonesia</button>
+        <button type="button" data-lang="en"><img class="flag" src="assets/flag-gb.png" alt="" width="22" height="16">English</button>
+        <button type="button" data-lang="zh"><img class="flag" src="assets/flag-cn.png" alt="" width="22" height="16">&#20013;&#25991;&#65288;&#26222;&#36890;&#35805;&#65289;</button>
+        <button type="button" data-lang="ar"><img class="flag" src="assets/flag-sa.png" alt="" width="22" height="16">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; (&#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;&#1577;)</button>
+      </div>
+    </nav>
+    <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="art-main">
+  <div class="art-col">
+    <div class="art-eyebrow">AI</div>
+    <h1 class="art-title">Which Claude Wrote This? Fingerprinting Five Language Models</h1>
+    <div class="art-meta">Andika Pratama Zaid &middot; 30 November 2026</div>
+    <div class="art-hero"><img src="assets/insight-ntl.png" alt="Language model style fingerprint chart"></div>
+    <div class="art-body">
+
+      <p>Five versions of Claude answered the same <strong>1,000 prompts</strong>. Could a simple classifier tell which model wrote which answer, from style alone? The dataset holds <strong>4,998 paragraphs</strong> across 17 domains, published as the companion data of the Name That LLM competition, and it turns out every model leaves fingerprints.</p>
+      <h3>A deliberately simple baseline</h3>
+      <p>I used character n-gram TF-IDF features with logistic regression, no fine-tuning, no embeddings. Character patterns capture the small habits that distinguish writers: punctuation rhythm, spacing, favourite transitions, how lists get introduced. The evaluation split matters as much as the model: I split <strong>by prompt</strong>, so the classifier never sees the same question in training and testing. A random split would leak and flatter the score.</p>
+      <h3>The honest result</h3>
+      <p>The baseline reaches <strong>0.464 balanced accuracy</strong> against a chance level of 0.20. The published benchmark, a LoRA fine-tuned model built for this task, reaches 0.69. That gap is the real finding: style is a genuine, measurable signal, and a weekend baseline captures much of it, but the last stretch belongs to models that learn representations, not word counts. The confusion matrix below shows where the five models blur into each other.</p>
+
+      <p>Why does this matter beyond a competition? As AI text becomes the default, knowing whether a model has a recognisable voice, and how much of that voice a simple method can read, is basic literacy for anyone evaluating, auditing, or buying language models.</p>
+
+<figure class="art-fig"><img src="assets/insight-ntl-chart.png" alt="Confusion matrix of the five Claude models"><figcaption>Confusion matrix on the per-prompt test split. Sibling models are the hardest to separate.</figcaption></figure>
+    </div>
+    <div class="art-links">
+      <h3>Project links</h3>
+      <p>The full work behind this insight, open for anyone to check.</p>
+      <a class="al-btn" href="https://github.com/andikapratamazaid/ntl-llm-fingerprint" target="_blank" rel="noopener">GitHub Repository</a>
+      <a class="al-btn ghost" href="https://www.kaggle.com/code/andikapratamazaid/name-that-llm-which-claude-wrote-it" target="_blank" rel="noopener">Kaggle Notebook</a>
+    </div>
+    <a class="art-back" href="index.html#insights">&larr; Back to Latest Insights</a>
+  </div>
+</main>
+<section class="insights">
+  <div class="wrap">
+    <h2>More Insights</h2>
+    <div class="cards">
+      <article class="card"><a href="insight-ecommerce.html"><div class="thumb"><img src="assets/insight-1.png" alt="E-commerce analysis chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>What 20,848 E-Commerce Orders Say About How Indonesia Shops</h3></a></article>
+      <article class="card"><a href="insight-three-levers.html"><div class="thumb"><img src="assets/insight-tigatuas.png" alt="THREE LEVERS book cover"><span class="pill" data-i18n="pill_book">Book</span></div><h3>THREE LEVERS: Education, Energy, and Narrative</h3></a></article>
+      <article class="card"><a href="insight-spklu.html"><div class="thumb"><img src="assets/insight-4.png" alt="EV battery data chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>Auditing an AI-Annotated EV Dataset Before Trusting Its Scores</h3></a></article>
+    </div>
+  </div>
+</section>
+<!-- ================= LET'S DISCUSS ================= -->
+<section class="discuss" id="discuss">
+  <h2 data-i18n="disc_h2">Let&rsquo;s Discuss</h2>
+  <p data-i18n="disc_p">For partnerships, business development, and collaboration across construction, trade, and digital ventures, reach out through either channel below.</p>
+  <div class="social-row"><a class="icon-btn" href="https://wa.me/6285714447951" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="icon-btn" href="mailto:andikaprata.zaid@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a class="icon-btn" href="https://github.com/andikapratamazaid" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="icon-btn" href="https://www.kaggle.com/andikapratamazaid" target="_blank" rel="noopener" aria-label="Kaggle" title="Kaggle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.1025 7.3475c-.0681 0-.1022.0341-.1022.102v6.752c0 .0681.034.1022.1022.1022h.7049c.068 0 .1022-.034.1022-.1023v-1.481l.4187-.3985 1.5016 1.91c.041.0477.0884.0716.143.0716h.9091c.0476 0 .0748-.0135.0817-.0407.0135-.041.0066-.075-.0206-.1023l-1.9816-2.4618 1.9002-1.8384c.0204-.0205.0237-.051.01-.092-.0137-.0339-.0408-.051-.0816-.051h-.9398c-.0477 0-.0953.024-.143.0716L.9096 11.607V7.4496c0-.0679-.0342-.102-.1022-.102zm18.0417 0c-.068 0-.102.0341-.102.102v6.752c0 .0681.034.102.102.102h.705c.068 0 .102-.034.102-.102v-6.752c0-.068-.034-.102-.102-.102zM5.961 9.6254c-.5653 0-1.11.1806-1.6343.5415-.0545.0545-.0648.102-.0307.143l.3676.5208c.0272.0477.0717.0545.133.0204.3948-.2722.783-.4086 1.1644-.4086.2927 0 .5158.0886.669.2656.1532.1771.2197.3917.1992.6436-.6606.0681-1.1545.1495-1.4813.245-.8308.2383-1.2461.6913-1.2461 1.3586 0 .4222.1533.7695.4598 1.0419.3132.2654.6845.3982 1.1134.3982.4698 0 .8545-.1125 1.1542-.3372v.1432c0 .0682.0374.102.1123.102h.7048c.068 0 .102-.0338.102-.102V11.372c0-.6604-.2245-1.1406-.6739-1.4403-.3065-.2043-.6776-.3063-1.1134-.3063zm4.3225 0c-.6742 0-1.195.2622-1.5627.7865-.3133.4359-.4699.9671-.4699 1.5936 0 .6604.1634 1.2087.4903 1.6444.3744.4972.892.7455 1.5526.7455.5313 0 .9567-.1327 1.2768-.3982v.531c0 .858-.4122 1.287-1.236 1.287-.361 0-.732-.1907-1.1132-.572a.098.098 0 00-.0716-.0306c-.034 0-.0613.0102-.0817.0307l-.4802.48c-.0408.0613-.0375.1124.0103.1532.1361.1157.2554.2129.3576.2911.102.0783.1905.1413.2656.189.354.1975.7284.2961 1.1235.2961.6808 0 1.207-.1925 1.5781-.577.3711-.3848.5567-.9484.5567-1.6903V9.8196c0-.068-.034-.102-.102-.102h-.705c-.0682 0-.1021.034-.1021.102v.2043c-.3471-.2657-.7763-.3985-1.287-.3985zm4.8021 0c-.6742 0-1.195.2622-1.5627.7865-.3132.4359-.4699.9671-.4699 1.5936 0 .6604.1633 1.2087.4903 1.6444.3744.4972.892.7455 1.5526.7455.5311 0 .9566-.1327 1.2768-.3982v.531c0 .858-.4122 1.287-1.236 1.287-.361 0-.732-.1907-1.1133-.572a.098.098 0 00-.0716-.0306c-.034 0-.0612.0102-.0816.0307l-.48.48c-.0409.0613-.0376.1124.01.1532.1363.1157.2555.2129.3576.2911.1021.0783.1906.1413.2657.189.354.1975.7285.2961 1.1237.2961.6808 0 1.2068-.1925 1.5781-.577.371-.3848.5565-.9484.5565-1.6903V9.8196c0-.068-.034-.102-.102-.102h-.7049c-.0682 0-.1022.034-.1022.102v.2043c-.3474-.2657-.7763-.3985-1.287-.3985zm6.7457 0c-.6537 0-1.185.211-1.5936.6332-.4427.4632-.664 1.0283-.664 1.6956 0 .7083.225 1.2905.6743 1.7467.463.463 1.042.6945 1.7366.6945.6467 0 1.2154-.1838 1.7057-.5515.0545-.041.0545-.0884 0-.143l-.4802-.4903c-.041-.0409-.0919-.0409-.1533 0-.2998.2112-.6368.3167-1.0112.3167-.4222 0-.7729-.119-1.052-.3576-.2452-.2248-.3882-.5038-.429-.8375h3.3197c.0679 0 .1022-.0341.1022-.1023l.01-.2244c.0341-.6878-.1668-1.26-.6025-1.7162-.4224-.4426-.9432-.664-1.5627-.664zm-.0206.7865c.3268 0 .6062.1056.8377.3166.2452.211.371.4734.378.7865h-2.4618c.0613-.3269.2077-.5925.4392-.7968.2313-.2042.5004-.3063.8069-.3063zm-11.4249.102c.6196 0 1.0146.2181 1.1848.6538v1.6854c-.1702.4358-.5755.6538-1.2155.6538-.3133 0-.5687-.0986-.7661-.2963-.2656-.2518-.3983-.6538-.3983-1.2053 0-.9941.3984-1.4914 1.1951-1.4914zm4.802 0c.6196 0 1.0148.2181 1.1851.6538h-.0002v1.6854c-.1703.4358-.5755.6538-1.2155.6538-.3132 0-.5686-.0986-.7661-.2963-.2655-.2518-.3983-.6538-.3983-1.2053 0-.9941.3983-1.4914 1.195-1.4914zm-8.3586 1.6547v1.0215c-.286.286-.6675.412-1.1441.3779-.1703-.0135-.32-.0663-.4493-.1582-.1294-.0919-.2045-.2129-.2249-.3627-.0341-.2657.1158-.47.4495-.6129.2452-.1088.7013-.1974 1.3688-.2656z"/></svg></a><a class="icon-btn" href="https://www.linkedin.com/in/andikapratamazaid" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <a class="logo" href="#home"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <p data-i18n="foot_rights">&copy; Andika Pratama Zaid</p>
+  </div>
+</footer>
+
+<script>
+(function(){var h=document.querySelector('header');function f(){if(window.scrollY>40){h.classList.add('scrolled')}else{h.classList.remove('scrolled')}}window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search..." autocomplete="off" aria-label="Search this site">
+    <button type="button" class="search-close" id="searchClose" aria-label="Close search">&times;</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+<script>
+(function(){
+  var DATA=[
+    {t:"What 20,848 E-Commerce Orders Say About How Indonesia Shops",k:"Data",u:"insight-ecommerce.html",w:"ecommerce rfm belanja online data cod spx"},
+    {t:"Which Claude Wrote This? Fingerprinting Five Language Models",k:"AI",u:"insight-ntl.html",w:"llm claude ai nlp name that llm"},
+    {t:"Auditing an AI-Annotated EV Dataset Before Trusting Its Scores",k:"Data",u:"insight-spklu.html",w:"ev spklu baterai soh motor listrik"},
+    {t:"THREE LEVERS: Education, Energy, and Narrative",k:"Book",u:"insight-three-levers.html",w:"buku tiga tuas three levers gita wirjawan pendidikan energi narasi"},
+    {t:"GURU 5.0: Berdampingan dengan AI di Kelas Indonesia",k:"Book",u:"portofolio.html#buku",w:"guru ebook ai mengajar pendidikan"},
+    {t:"SELAIN ULTRAMAN DILARANG MASUK!!",k:"Book",u:"portofolio.html#buku",w:"novel ultraman buku fiksi"},
+    {t:"Portofolio: Semua Project",k:"Portfolio",u:"portofolio.html",w:"project karya portofolio data ai web"},
+    {t:"Keahlian & Fokus",k:"Portfolio",u:"portofolio.html#expertise",w:"keahlian skill fokus ventures partnerships agribusiness"},
+    {t:"Buku & Ebook",k:"Portfolio",u:"portofolio.html#buku",w:"buku ebook novels"},
+    {t:"About: Education",k:"About",u:"about.html#education",w:"pendidikan education budi luhur uhamka"},
+    {t:"About: Professional Journey",k:"About",u:"about.html#journey",w:"pengalaman karir journey modern jaya eksis simian"},
+    {t:"About: Ventures",k:"About",u:"about.html#ventures",w:"usaha ventures bisnis zeed nusa"},
+    {t:"ZEED Briquette Global",k:"Venture",u:"https://andikapratamazaid.github.io/website-zeed-briquette-global/",w:"briket ekspor arang batok kelapa shisha bbq"},
+    {t:"ZEEDRent: Rental Alat Berat",k:"Venture",u:"https://andikapratamazaid.github.io/website-zeedrent/",w:"sewa rental alat berat excavator crane"},
+    {t:"Zeed Enjiniring Construction",k:"Venture",u:"https://andikapratamazaid.github.io/website-zeed-enjiniring/",w:"konstruksi zeed enjiniring"},
+    
+    {t:"GitHub: andikapratamazaid",k:"Profile",u:"https://github.com/andikapratamazaid",w:"github code repository"},
+    {t:"Kaggle: andikapratamazaid",k:"Profile",u:"https://www.kaggle.com/andikapratamazaid",w:"kaggle dataset notebook"},
+    {t:"LinkedIn: Andika Pratama Zaid",k:"Profile",u:"https://www.linkedin.com/in/andikapratamazaid",w:"linkedin profil"},
+    {t:"Let's Discuss: WhatsApp",k:"Contact",u:"https://wa.me/6285714447951",w:"kontak hubungi whatsapp discuss chat"}
+  ];
+  var HINTS={en:['Type a keyword: projects, books, data, AI, ventures, contact.','Not found. Try another keyword.'],id:['Ketik kata kunci: project, buku, data, AI, usaha, kontak.','Tidak ditemukan. Coba kata kunci lain.'],zh:['\u8f93\u5165\u5173\u952e\u8bcd\uff1a\u9879\u76ee\u3001\u4e66\u7c4d\u3001\u6570\u636e\u3001AI\u3001\u521b\u4e1a\u3001\u8054\u7cfb\u3002','\u672a\u627e\u5230\u7ed3\u679c\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002'],ar:['\u0627\u0643\u062a\u0628 \u0643\u0644\u0645\u0629 \u0645\u0641\u062a\u0627\u062d\u064a\u0629: \u0645\u0634\u0627\u0631\u064a\u0639\u060c \u0643\u062a\u0628\u060c \u0628\u064a\u0627\u0646\u0627\u062a\u060c \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a\u060c \u0623\u0639\u0645\u0627\u0644\u060c \u062a\u0648\u0627\u0635\u0644.','\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c. \u062c\u0631\u0651\u0628 \u0643\u0644\u0645\u0629 \u0623\u062e\u0631\u0649.']};
+  function hint(i){var l='en';try{l=localStorage.getItem('apz-lang')||'en';}catch(e){}return (HINTS[l]||HINTS.en)[i];}
+  var ov=document.getElementById('searchOverlay'),inp=document.getElementById('searchInput'),res=document.getElementById('searchResults');
+  function render(q){
+    q=(q||'').trim().toLowerCase();res.innerHTML='';
+    if(!q){res.innerHTML='<div class="search-empty">'+hint(0)+'</div>';return;}
+    var hits=DATA.filter(function(d){return (d.t+' '+d.k+' '+d.w).toLowerCase().indexOf(q)>-1;}).slice(0,8);
+    if(!hits.length){res.innerHTML='<div class="search-empty">'+hint(1)+'</div>';return;}
+    hits.forEach(function(d){var a=document.createElement('a');a.href=d.u;if(/^https?:/.test(d.u)){a.target='_blank';a.rel='noopener';}a.innerHTML='<span class="t"></span><span class="k"></span>';a.querySelector('.t').textContent=d.t;a.querySelector('.k').textContent=d.k;res.appendChild(a);});
+  }
+  function open(){ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.classList.add('no-scroll');render('');setTimeout(function(){inp.focus();},60);}
+  function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.classList.remove('no-scroll');inp.value='';}
+  document.getElementById('searchBtn').addEventListener('click',open);
+  document.getElementById('searchClose').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close();});
+  inp.addEventListener('input',function(){render(inp.value);});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=res.querySelector('a');if(f)window.location.href=f.href;}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))close();});
+})();
+</script>
+<script>
+(function(){
+var L={
+id:{nav_home:"Beranda",nav_about:"Tentang",nav_insights:"Wawasan",hero_statement:"Masa depan Indonesia akan dibangun oleh mereka yang mampu mengubah rencana menjadi usaha yang benar-benar berjalan, menghubungkan proyek, mitra, dan teknologi",hero_btn:"Mari Berdiskusi",band_p:"Andika Pratama Zaid adalah profesional pengembangan bisnis dan pendiri usaha asal Indonesia, yang membangun ventura di bidang konstruksi, perdagangan komoditas, dan teknologi digital.",about_p1:"Andika telah mendirikan dan menumbuhkan usaha sejak 2018 di bidang pengembangan bisnis, asistensi eksekutif, dan pembangunan ventura, mengoordinasikan tim kantor pusat dengan lokasi operasional di berbagai wilayah Indonesia dalam industri energi, pertambangan, dan konstruksi.",about_p2:"Sebelumnya ia bertugas di Eksis Energi Group, perusahaan tambang nikel, sebagai Sekretaris Dewan Direksi dan asisten CEO, menangani administrasi direksi dan dokumentasi perizinan tambang. Kini ia bertugas sebagai Business Development Specialist dan asisten direktur di PT Modern Jaya Konstruksi, perusahaan EPC, sambil membangun ventura sendiri: Zeed Enjiniring Construction, ZEED Briquette Global, ZEEDRent, dan PT Nusa Inteligensi Media.",about_p3:"Karyanya berpegang pada keyakinan sederhana: usaha yang baik dibangun di atas pekerjaan yang terverifikasi, angka yang jujur, dan kemitraan yang bertahan. Ia juga menulis buku, menerbitkan proyek data terbuka, dan sedang menyelesaikan Magister Manajemen di Universitas Budi Luhur.",about_btn:"Selengkapnya tentang Andika",ins_h2:"Wawasan Terbaru",pill_data:"Data",pill_book:"Buku",card1_t:"Apa Kata 20.848 Pesanan E-Commerce tentang Cara Indonesia Berbelanja",card2_t:"Claude yang Mana Menulis Ini? Mengidentifikasi Lima Model Bahasa",card4_t:"Mengaudit Dataset EV Beranotasi AI Sebelum Mempercayai Skornya",ins_btn:"Portofolio",disc_h2:"Mari Berdiskusi",disc_p:"Untuk kemitraan, pengembangan bisnis, dan kolaborasi di bidang konstruksi, perdagangan, dan ventura digital, hubungi melalui saluran di bawah ini.",foot_rights:"&copy; Andika Pratama Zaid",search_ph:"Cari...",search_label:"Pencarian",ab_eyebrow:"Tentang",pill_edu:"Pendidikan",pill_journey:"Perjalanan Profesional",pill_ventures:"Ventura",bio_p1:"Andika Pratama Zaid adalah profesional pengembangan bisnis dan pendiri usaha asal Indonesia, berbasis di Pamulang, Tangerang Selatan. Sejak 2018 ia telah mendirikan dan menumbuhkan usaha di berbagai industri, mengoordinasikan pekerjaan antara tim kantor pusat dan lokasi operasional serta membangun kemitraan yang membawa proyek dari rencana menjadi operasi.",bio_p2:"Kariernya membentang di industri energi, pertambangan, dan konstruksi. Di Eksis Energi Group, perusahaan tambang nikel, ia bertugas sebagai Sekretaris Dewan Direksi dan asisten CEO, menangani administrasi direksi, korespondensi perusahaan, dan dokumentasi perizinan tambang, termasuk izin eksplorasi dan produksi, rencana kerja dan anggaran, serta dokumen lingkungan yang disampaikan ke Kementerian Energi dan Sumber Daya Mineral.",bio_p3:"Saat ini ia bertugas sebagai Business Development Specialist dan asisten direktur di PT Modern Jaya Konstruksi, perusahaan EPC, dengan pekerjaan meliputi peluang bisnis baru, kemitraan, dan koordinasi lintas tim proyek perusahaan.",quote:"&ldquo;Usaha yang baik dibangun di atas pekerjaan yang terverifikasi, angka yang jujur, dan kemitraan yang bertahan.&rdquo;",biom_p1:"Di samping perannya di Modern Jaya, Andika sedang membangun grup venturanya sendiri. Zeed Enjiniring Construction adalah perusahaan konstruksi yang ia rencanakan. ZEED Briquette Global, di bawah PT. ZEED Continental Trade, mengekspor briket arang batok kelapa ke pembeli di Timur Tengah, Eropa, dan sekitarnya. ZEEDRent adalah marketplace rental alat berat untuk pasar Indonesia, dan PT Nusa Inteligensi Media mengembangkan produksi video AI untuk merek dan kreator.",biom_p2:"Ia juga menulis dan menerbitkan. Buku dan ebook-nya mencakup pendidikan dan kecerdasan buatan, bisnis, dan pengembangan diri, dan proyek data terbukanya, yang dibangun dengan Python dan SQL, menganalisis e-commerce Indonesia, penipuan pembayaran, baterai kendaraan listrik, dan industri nikel.",h_edu:"Pendidikan",h_journey:"Perjalanan Profesional",h_ventures:"Ventura",edu1_detail:"Magister Manajemen (sedang berjalan)",edu2_detail:"Sarjana Teknik (S.T.) Teknik Informatika, 2022",j1:"Business Development Specialist dan Asisten Direktur, PT Modern Jaya Konstruksi",j2:"Sekretaris Dewan Direksi dan PA CEO, PT Eksis Energi Indonesia (Eksis Energi Group)",j3:"Pendiri, Dipo Group",j4:"Co-Founder dan Chief Technology Officer, Indonesia Millennial Connect",j5:"System Analyst, PT Simian Technologies (SIMIAN Group)",j6:"Front End Developer (Magang), Avecena",per1:"(2024 \u2013 Sekarang)",v1:"Perusahaan konstruksi yang direncanakan untuk pekerjaan bangunan dan infrastruktur.",v2:"Ekspor briket arang batok kelapa di bawah PT. ZEED Continental Trade.",v3:"Marketplace rental alat berat untuk Indonesia.",v4:"Ventura produksi video AI untuk merek dan kreator.",v5:"Suvenir kayu ukiran laser dari bengkel rumahan.",v7:"Perkebunan kelapa terpadu, 20 ha, 3.120 pohon.",v8:"Budidaya di lahan 40 ha, nilai proyek Rp4,25 miliar."},
+zh:{nav_home:"首页",nav_about:"关于",nav_insights:"洞见",hero_statement:"印度尼西亚的未来，将由那些能把计划变成真正运转的企业、连接项目、伙伴与技术的人来建设",hero_btn:"让我们讨论",band_p:"安迪卡·普拉塔玛·扎伊德是来自印度尼西亚的业务发展专业人士和企业创始人，正在建筑、大宗商品贸易和数字技术领域创办企业。",about_p1:"自2018年以来，安迪卡创办并发展了多家企业，业务涵盖业务发展、高管助理和创业孵化，协调总部团队与印度尼西亚各地运营现场的工作，涉及能源、矿业和建筑行业。",about_p2:"他此前在镍矿企业Eksis Energi Group担任董事会秘书兼首席执行官助理，负责董事会行政事务和采矿许可证文件。如今，他在EPC公司PT Modern Jaya Konstruksi担任业务发展专员兼董事助理，同时创办自己的企业：Zeed Enjiniring Construction、ZEED Briquette Global、ZEEDRent和PT Nusa Inteligensi Media。",about_p3:"他的工作基于一个简单的信念：好的企业建立在经过验证的工作、诚实的数字和持久的伙伴关系之上。他还著书、发布开放数据项目，并正在Universitas Budi Luhur攻读管理学硕士。",about_btn:"了解更多",ins_h2:"最新洞见",pill_data:"数据",pill_book:"书籍",card1_t:"20,848笔电商订单告诉我们印度尼西亚人如何购物",card2_t:"这是哪一个Claude写的？识别五种语言模型的风格指纹",card4_t:"在信任评分之前，先审计一个由AI标注的电动车数据集",ins_btn:"作品集",disc_h2:"让我们讨论",disc_p:"如需在建筑、贸易和数字创业领域的伙伴关系、业务发展与合作，请通过以下任一渠道联系。",foot_rights:"&copy; Andika Pratama Zaid",search_ph:"搜索...",search_label:"搜索",ab_eyebrow:"关于",pill_edu:"教育",pill_journey:"职业历程",pill_ventures:"创业项目",bio_p1:"安迪卡·普拉塔玛·扎伊德是来自印度尼西亚的业务发展专业人士和企业创始人，现居南丹格朗帕穆朗。自2018年以来，他在多个行业创办并发展企业，协调总部团队与运营现场之间的工作，并建立伙伴关系，推动项目从计划走向运营。",bio_p2:"他的职业生涯横跨能源、矿业和建筑行业。在镍矿企业Eksis Energi Group，他担任董事会秘书兼首席执行官助理，负责董事会行政、公司往来函件和采矿许可证文件，包括勘探和生产许可、工作计划与预算，以及提交给能源和矿产资源部的文件。",bio_p3:"他目前在EPC公司PT Modern Jaya Konstruksi担任业务发展专员兼董事助理，工作涵盖新业务机会、伙伴关系以及公司各项目团队之间的协调。",quote:"&ldquo;好的企业建立在经过验证的工作、诚实的数字和持久的伙伴关系之上。&rdquo;",biom_p1:"在Modern Jaya任职之外，安迪卡正在建立自己的企业集团。Zeed Enjiniring Construction是他筹划的建筑公司。ZEED Briquette Global隶属于PT. ZEED Continental Trade，将椰壳炭砖出口给中东、欧洲及其他地区的买家。ZEEDRent是面向印度尼西亚市场的重型设备租赁平台，PT Nusa Inteligensi Media则为品牌和创作者开发AI视频制作。",biom_p2:"他还从事写作和出版。他的书籍和电子书涵盖教育与人工智能、商业和个人发展等主题；他的开放数据项目使用Python和SQL构建，分析印度尼西亚的电子商务、支付欺诈、电动汽车电池和镍行业。",h_edu:"教育",h_journey:"职业历程",h_ventures:"创业项目",edu1_detail:"管理学硕士（在读）",edu2_detail:"信息工程工学学士（S.T.），2022年",j1:"业务发展专员兼董事助理，PT Modern Jaya Konstruksi",j2:"董事会秘书兼首席执行官助理，PT Eksis Energi Indonesia（Eksis Energi Group）",j3:"创始人，Dipo Group",j4:"联合创始人兼首席技术官，Indonesia Millennial Connect",j5:"系统分析师，PT Simian Technologies (SIMIAN Group)",j6:"前端开发人员（实习），Avecena",per1:"(2024 \u2013 至今)",v1:"筹划中的建筑公司，从事建筑和基础设施工程。",v2:"在PT. ZEED Continental Trade旗下出口椰壳炭砖。",v3:"面向印度尼西亚的重型设备租赁平台。",v4:"为品牌和创作者提供AI视频制作的企业。",v5:"来自家庭作坊的激光雕刻木制纪念品。",v7:"综合椰子种植园，20公顷，3,120棵椰树。",v8:"种植面积40公顷，项目价值42.5亿印尼盾。"},
+ar:{nav_home:"الرئيسية",nav_about:"حول",nav_insights:"رؤى",hero_statement:"سيُبنى مستقبل إندونيسيا على أيدي من يستطيعون تحويل الخطط إلى أعمال حقيقية قائمة، وربط المشاريع والشركاء والتقنية",hero_btn:"لنتحدث",band_p:"أنديكا براتاما زايد هو متخصص في تطوير الأعمال ومؤسس شركات من إندونيسيا، يبني مشاريع في مجالات الإنشاءات وتجارة السلع والتقنية الرقمية.",about_p1:"أسس أنديكا ونمّى شركات منذ عام 2018 في مجالات تطوير الأعمال والمساعدة التنفيذية وبناء المشاريع، منسقًا بين فرق المقر الرئيسي ومواقع العمليات في أنحاء إندونيسيا في قطاعات الطاقة والتعدين والإنشاءات.",about_p2:"عمل سابقًا في مجموعة Eksis Energi Group، وهي شركة تعدين نيكل، بمنصب سكرتير مجلس الإدارة ومساعد الرئيس التنفيذي، حيث تولى إدارة شؤون المجلس ووثائق تراخيص التعدين. ويعمل الآن متخصصًا في تطوير الأعمال ومساعدًا للمدير في شركة PT Modern Jaya Konstruksi، وهي شركة هندسة ومشتريات وإنشاءات، بينما يبني مشاريعه الخاصة: Zeed Enjiniring Construction وZEED Briquette Global وZEEDRent وPT Nusa Inteligensi Media.",about_p3:"يستند عمله إلى قناعة بسيطة: الأعمال الجيدة تُبنى على عمل موثّق وأرقام صادقة وشراكات تدوم. كما يكتب الكتب وينشر مشاريع بيانات مفتوحة، ويكمل حاليًا درجة الماجستير في الإدارة في جامعة Universitas Budi Luhur.",about_btn:"المزيد عن أنديكا",ins_h2:"أحدث الرؤى",pill_data:"بيانات",pill_book:"كتاب",card1_t:"ماذا تقول 20,848 طلبية تجارة إلكترونية عن كيفية تسوق الإندونيسيين",card2_t:"أيّ Claude كتب هذا؟ بصمة أسلوب خمسة نماذج لغوية",card4_t:"تدقيق مجموعة بيانات للمركبات الكهربائية موثقة بالذكاء الاصطناعي قبل الوثوق بنتائجها",ins_btn:"الأعمال",disc_h2:"لنتحدث",disc_p:"للشراكات وتطوير الأعمال والتعاون في مجالات الإنشاءات والتجارة والمشاريع الرقمية، تواصل عبر أي من القنوات التالية.",foot_rights:"&copy; Andika Pratama Zaid",search_ph:"بحث...",search_label:"بحث",ab_eyebrow:"نبذة",pill_edu:"التعليم",pill_journey:"المسيرة المهنية",pill_ventures:"المشاريع",bio_p1:"أنديكا براتاما زايد متخصص في تطوير الأعمال ومؤسس شركات من إندونيسيا، يقيم في بامولانغ، جنوب تانغيرانغ. ومنذ عام 2018 أسس ونمّى شركات في صناعات متعددة، منسقًا العمل بين فرق المقر الرئيسي ومواقع العمليات، وبانيًا شراكات تنقل المشاريع من التخطيط إلى التشغيل.",bio_p2:"تمتد مسيرته المهنية عبر قطاعات الطاقة والتعدين والإنشاءات. ففي مجموعة Eksis Energi Group، وهي شركة تعدين نيكل، عمل سكرتيرًا لمجلس الإدارة ومساعدًا للرئيس التنفيذي، وتولى إدارة شؤون المجلس ومراسلات الشركة ووثائق تراخيص التعدين، بما في ذلك تراخيص الاستكشاف والإنتاج وخطط العمل والميزانيات والمستندات البيئية المقدمة إلى وزارة الطاقة والموارد المعدنية.",bio_p3:"يعمل حاليًا متخصصًا في تطوير الأعمال ومساعدًا للمدير في شركة PT Modern Jaya Konstruksi، وهي شركة هندسة ومشتريات وإنشاءات، ويشمل عمله فرص الأعمال الجديدة والشراكات والتنسيق بين فرق مشاريع الشركة.",quote:"&ldquo;الأعمال الجيدة تُبنى على عمل موثّق وأرقام صادقة وشراكات تدوم.&rdquo;",biom_p1:"إلى جانب دوره في Modern Jaya، يبني أنديكا مجموعته الخاصة من المشاريع. Zeed Enjiniring Construction هي شركة الإنشاءات التي يخطط لها. وتقوم ZEED Briquette Global، التابعة لشركة PT. ZEED Continental Trade، بتصدير قوالب فحم قشرة جوز الهند إلى مشترين في الشرق الأوسط وأوروبا وخارجها. أما ZEEDRent فهي سوق لتأجير المعدات الثقيلة للسوق الإندونيسية، وتطور PT Nusa Inteligensi Media إنتاج فيديو بالذكاء الاصطناعي للعلامات التجارية وصناع المحتوى.",biom_p2:"كما يكتب وينشر. تتناول كتبه وكتبه الإلكترونية التعليم والذكاء الاصطناعي والأعمال والتطوير الذاتي، وتحلل مشاريع بياناته المفتوحة، المبنية بلغة Python وSQL، التجارة الإلكترونية الإندونيسية والاحتيال في المدفوعات وبطاريات المركبات الكهربائية وصناعة النيكل.",h_edu:"التعليم",h_journey:"المسيرة المهنية",h_ventures:"المشاريع",edu1_detail:"ماجستير في الإدارة (قيد الدراسة)",edu2_detail:"بكالوريوس الهندسة (S.T.) في هندسة المعلوماتية، 2022",j1:"متخصص تطوير الأعمال ومساعد المدير، PT Modern Jaya Konstruksi",j2:"سكرتير مجلس الإدارة ومساعد الرئيس التنفيذي، PT Eksis Energi Indonesia (مجموعة Eksis Energi Group)",j3:"المؤسس، Dipo Group",j4:"شريك مؤسس ورئيس التقنية، Indonesia Millennial Connect",j5:"محلل أنظمة، PT Simian Technologies (SIMIAN Group)",j6:"مطور واجهات أمامية (تدريب)، Avecena",per1:"(2024 \u2013 حتى الآن)",v1:"شركة إنشاءات مخطط لها لأعمال المباني والبنية التحتية.",v2:"تصدير قوالب فحم قشرة جوز الهند تحت شركة PT. ZEED Continental Trade.",v3:"سوق لتأجير المعدات الثقيلة في إندونيسيا.",v4:"مشروع لإنتاج الفيديو بالذكاء الاصطناعي للعلامات التجارية وصناع المحتوى.",v5:"هدايا تذكارية خشبية محفورة بالليزر من ورشة منزلية.",v7:"مزرعة جوز هند متكاملة، 20 هكتارًا، 3,120 شجرة.",v8:"زراعة على مساحة 40 هكتارًا، بقيمة مشروع 4.25 مليار روبية."}
+};
+var defaults={},triKeys={};
+document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var k=el.getAttribute('data-i18n');
+  if(el.querySelector('.tri')){triKeys[k]=1;defaults[k]=el.childNodes[0].textContent.trim();}
+  else{defaults[k]=el.innerHTML;}
+});
+function apply(lang){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    var v=(lang==='en')?defaults[k]:(L[lang]&&L[lang][k]);
+    if(v==null)return;
+    if(triKeys[k]){el.childNodes[0].textContent=v+' ';}
+    else{el.innerHTML=v;}
+  });
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+  document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+  var lbl={en:'EN',id:'ID',zh:'中文',ar:'AR'}[lang]||'EN';
+  var cur=document.getElementById('langCur');if(cur)cur.textContent=lbl;
+  var fl=document.getElementById('langFlag');if(fl)fl.src='assets/flag-'+({en:'gb',id:'id',zh:'cn',ar:'sa'})[lang]+'.png';
+  document.querySelectorAll('#langMenu button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
+  var si=document.getElementById('searchInput');
+  if(si){si.placeholder=(lang==='en')?'Search...':((L[lang]&&L[lang].search_ph)||'Search...');}
+  try{localStorage.setItem('apz-lang',lang);}catch(e){}
+}
+var btn=document.getElementById('langBtn'),menu=document.getElementById('langMenu');
+if(btn&&menu){
+  btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){menu.hidden=true;btn.setAttribute('aria-expanded','false');}});
+  menu.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));menu.hidden=true;btn.setAttribute('aria-expanded','false');});});
+}
+var start='en';try{start=localStorage.getItem('apz-lang')||'en';}catch(e){}
+if(!L[start]&&start!=='en')start='en';
+apply(start);
+})();
+</script>
+
+
+<script>
+(function(){
+  var pre=document.getElementById('preloader');
+  function hidePre(){if(pre)pre.classList.add('done');}
+  window.addEventListener('load',function(){setTimeout(hidePre,950);});
+  setTimeout(hidePre,2600);
+  var SEL='.hero-photo,.hero-text,.band p,.about-photo,.about-text,.insights h2,.card,.discuss h2,.discuss p,.social-row,.title-band,.bio-text,.bio-photo,.quote,.edu-item,.job-item,.venture,.sections h2';
+  var els=document.querySelectorAll(SEL);
+  els.forEach(function(el){el.classList.add('rv');});
+  document.querySelectorAll('.hero-photo,.about-photo').forEach(function(el){el.classList.add('rv-l');});
+  document.querySelectorAll('.bio-photo').forEach(function(el){el.classList.add('rv-r');});
+  document.querySelectorAll('.card,.venture').forEach(function(el,i){el.style.transitionDelay=((i%4)*90)+'ms';});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+  var pt=document.getElementById('pageTrans');
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href||href.charAt(0)==='#'||a.target==='_blank')return;
+    if(!/\.html(#.*)?$/.test(href))return;
+    a.addEventListener('click',function(ev){ev.preventDefault();if(pt)pt.classList.add('on');setTimeout(function(){window.location.href=href;},800);});
+  });
+  window.addEventListener('pageshow',function(){if(pt)pt.classList.remove('on');hidePre();});
+})();
+</script>
+
+<script>
+(function(){
+  var header=document.querySelector('header'),burger=document.getElementById('burgerBtn');
+  if(!header||!burger)return;
+  function close(){header.classList.remove('nav-open');burger.setAttribute('aria-expanded','false');}
+  burger.addEventListener('click',function(e){e.stopPropagation();var open=header.classList.toggle('nav-open');burger.setAttribute('aria-expanded',String(open));});
+  header.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',close);});
+  var sb=header.querySelector('nav button.search');if(sb)sb.addEventListener('click',close);
+  document.addEventListener('click',function(e){if(header.classList.contains('nav-open')&&!header.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
