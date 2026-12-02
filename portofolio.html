@@ -444,7 +444,6 @@ svg.ic{overflow:visible}
 <a href="#about" data-id="Tentang" data-en="About"><svg class="ic"><use href="#i-user"/></svg>Tentang</a>
 <a href="#expertise" data-id="Keahlian" data-en="Expertise"><svg class="ic"><use href="#i-target"/></svg>Keahlian</a>
 <a href="#portfolio" data-id="Portofolio" data-en="Portfolio"><svg class="ic"><use href="#i-folder"/></svg>Portofolio</a>
-<a href="#experience" data-id="Pengalaman" data-en="Experience"><svg class="ic"><use href="#i-clock"/></svg>Pengalaman</a>
 <a href="#buku" data-id="Buku" data-en="Books"><svg class="ic"><use href="#i-book"/></svg>Buku</a>
 <a href="#kontak" data-id="Kontak" data-en="Contact"><svg class="ic"><use href="#i-mail"/></svg>Kontak</a>
 </nav>
@@ -505,17 +504,7 @@ svg.ic{overflow:visible}
 <div class="grid" id="all" hidden></div>
 </div></section>
 
-<section id="experience"><div class="w">
-<h2 class="sh" data-id="Pengalaman" data-en="Experience"><svg class="ic"><use href="#i-clock"/></svg>Pengalaman</h2>
-<ol class="tl">
-<li><b>Business Development Specialist, New Ventures &amp; Assistant EPC to the Director</b>PT Modern Jaya Konstruksi<br><span>Jul 2024 – <span data-id="sekarang" data-en="present">sekarang</span></span></li>
-<li><b>Founder</b>PT Nusa Inteligensi Media (<span data-id="ventura video AI" data-en="AI video venture">ventura video AI</span>) &amp; PT Zeed Enjiniring Construction<br><span>2026 – <span data-id="sekarang" data-en="present">sekarang</span></span></li>
-<li><b>Secretary to the Board of Directors &amp; PA to CEO</b>PT Eksis Energi Indonesia (<span data-id="pertambangan nikel" data-en="nickel mining">pertambangan nikel</span>)<br><span>Jun 2022 – Jun 2024</span></li>
-<li><b>Co-Founder &amp; CTO</b>Indonesia Millennial Connect (<span data-id="organisasi kepemudaan (NGO): pendidikan, ekonomi, sosial" data-en="youth organization (NGO): education, economy, social">organisasi kepemudaan (NGO): pendidikan, ekonomi, sosial</span>)<br><span>Mar 2020 – Nov 2023</span></li>
-<li><b>Founder</b>Dipo Group (rental, rent-car, software)<br><span>2018 – 2023</span></li>
-</ol>
-<a id="cv" class="btn p hide" href="#" download data-id="Unduh CV" data-en="Download CV"><svg class="ic"><use href="#i-download"/></svg>Unduh CV</a>
-</div></section>
+
 
 <section id="buku" class="alt"><div class="w">
 <h2 class="sh" data-id="Buku &amp; Ebook" data-en="Books &amp; Ebooks"><svg class="ic"><use href="#i-book"/></svg>Buku &amp; Ebook</h2>
@@ -861,7 +850,7 @@ lbl();
     if(/harga|biaya|tarif|bayar|price|cost|fee|quote|penawaran|价格|费用|报价|سعر|أسعار|تكلفة/.test(m))return bot(T.price,[WA]);
     if(/kontak|hubung|\bwa\b|whatsapp|email|telepon|nomor|contact|reach|联系|电话|邮箱|اتصال|تواصل|هاتف|بريد|واتساب/.test(m))return bot(T.contact,[WA,EM]);
     if(/buku|book|novel|baca|read|书籍|小说|阅读|كتاب|كتب|رواية|قراءة/.test(m))return bot(T.book,[{t:L.bk,ic:"book",go:"#buku"},{t:L.ly,ic:"shopping-bag",href:"https://lynk.id/omzethack"}]);
-    if(/pengalaman|experience|\bcv\b|karir|career|riwayat|jabatan|background|经验|经历|职业|背景|خبرة|سيرة|مهنة|وظيفة/.test(m))return bot(T.exp,[{t:L.ex,ic:"clock",go:"#experience"}]);
+    if(/pengalaman|experience|\bcv\b|karir|career|riwayat|jabatan|background|经验|经历|职业|背景|خبرة|سيرة|مهنة|وظيفة/.test(m))return bot(T.exp,[{t:L.ex,ic:"clock",go:"about.html"}]);
     if(/kerja ?sama|kolaborasi|partner|mitra|bisnis|ventur|agri|collab|business|cooperat|合作|伙伴|商业|农业|تعاون|شراكة|زراعة|استثمار/.test(m))return bot(T.collab,[WA,{t:L.sk,ic:"target",go:"#expertise"}]);
     if(/portofolio|portfolio|project|proyek|github|karya|work|data|作品|项目|数据|أعمال|مشاريع|مشروع|بيانات/.test(m))return bot(T.port,[{t:L.pf,ic:"folder",go:"#portfolio"},{t:L.gh,ic:"github",href:"https://github.com/andikapratamazaid"}]);
     if(/^(halo|hai|hi|hello|hey|selamat|你好|您好|مرحبا|مرحبًا|السلام)/.test(m))return bot(T.hello);
