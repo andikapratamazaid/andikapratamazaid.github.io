@@ -301,10 +301,20 @@
 <section class="insights">
   <div class="wrap">
     <h2>More Insights</h2>
-    <div class="cards">
+    <div class="slider-wrap">
+      <button class="sl-btn prev" type="button" aria-label="Previous insights">&#8249;</button>
+      <div class="cards">
+      <article class="card"><a href="insight-ecommerce.html"><div class="thumb"><img src="assets/insight-1.png" alt="E-commerce analysis chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>What 20,848 E-Commerce Orders Say About How Indonesia Shops</h3></a></article>
+      <article class="card"><a href="insight-ntl.html"><div class="thumb"><img src="assets/insight-ntl.png" alt="Language model style fingerprint chart"><span class="pill" data-i18n="pill_ai">AI</span></div><h3>Which Claude Wrote This? Fingerprinting Five Language Models</h3></a></article>
+      <article class="card"><a href="insight-three-levers.html"><div class="thumb"><img src="assets/insight-tigatuas.png" alt="THREE LEVERS book cover"><span class="pill" data-i18n="pill_book">Book</span></div><h3>THREE LEVERS: Education, Energy, and Narrative</h3></a></article>
+      <article class="card"><a href="insight-spklu.html"><div class="thumb"><img src="assets/insight-4.png" alt="EV battery data chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>Auditing an AI-Annotated EV Dataset Before Trusting Its Scores</h3></a></article>
+      <article class="card"><a href="insight-paysim.html"><div class="thumb"><img src="assets/insight-paysim.png" alt="Fraud detection precision-recall curves"><span class="pill" data-i18n="pill_data">Data</span></div><h3>Chasing Fraud in 6.36 Million Mobile-Money Transactions</h3></a></article>
       <article class="card"><a href="insight-nickel.html"><div class="thumb"><img src="assets/insight-nickel.png" alt="Nickel capacity by technology chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>Mapping Indonesia's Nickel Smelters: 51 Plants, One Database</h3></a></article>
       <article class="card"><a href="insight-guru.html"><div class="thumb"><img src="assets/insight-guru.png" alt="GURU 5.0 ebook poster"><span class="pill" data-i18n="pill_book">Book</span></div><h3>GURU 5.0: Teachers, Side by Side with AI</h3></a></article>
       <article class="card"><a href="insight-lorong.html"><div class="thumb"><img src="assets/insight-lorong.jpg" alt="Perubahan Besar di Lorong book cover"><span class="pill" data-i18n="pill_book">Book</span></div><h3>Perubahan Besar di Lorong: A Blueprint for Traditional Markets</h3></a></article>
+      <article class="card"><a href="insight-ultraman.html"><div class="thumb"><img src="assets/insight-ultraman.jpg" alt="SELAIN ULTRAMAN DILARANG MASUK!! novel cover"><span class="pill" data-i18n="pill_book">Book</span></div><h3>SELAIN ULTRAMAN DILARANG MASUK!!: A Novel About Starting Over</h3></a></article>
+      </div>
+      <button class="sl-btn next" type="button" aria-label="Next insights">&#8250;</button>
     </div>
   </div>
 </section>
@@ -468,7 +478,7 @@ apply(start);
 })();
 </script>
 <script>
-(function(){var t=document.getElementById('insSlider');if(!t)return;function step(){return Math.min(t.clientWidth*0.85,660)}var p=document.querySelector('.sl-btn.prev'),n=document.querySelector('.sl-btn.next');if(p){p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})})}if(n){n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})})}})();
+(function(){document.querySelectorAll('.slider-wrap').forEach(function(w){var t=w.querySelector('.cards');if(!t)return;function step(){return Math.min(t.clientWidth*0.85,660)}var p=w.querySelector('.sl-btn.prev'),n=w.querySelector('.sl-btn.next');if(p){p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})})}if(n){n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})})}});})();
 </script>
 </body>
 </html>
