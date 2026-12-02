@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Andika Pratama Zaid</title>
+<meta name="description" content="About Andika Pratama Zaid, business development professional and founder from Indonesia with a background in energy, nickel mining, and construction.">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#102a43; --navy-dark:#0a1c2e; --cyan:#1ca9e1; --cyan-dark:#1789b8;
+    --gold:#f2b01e; --blue:#1976c0; --gray-bg:#eaeaea; --ink:#22303c; --muted:#5a6b7a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Roboto',sans-serif;color:var(--ink);background:#fff}
+  img{display:block;max-width:100%}
+  a{text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+
+  /* ---------- Header ---------- */
+  header{background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;max-width:1340px;margin:0 auto}
+  .header-in .logo img{height:56px;width:auto}
+  nav{display:flex;align-items:center;gap:42px}
+  nav a{color:#fff;font-size:17px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  nav a.active{color:var(--gold)}
+  nav a:hover{color:var(--gold)}
+
+  /* ---------- Title ---------- */
+  .title-band{background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat;padding:26px 0 64px;text-align:center}
+  .title-band .eyebrow{color:var(--gold);font-size:16px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
+  .title-band h1{font-family:'Playfair Display',serif;color:#fff;font-size:52px;font-weight:600}
+
+  /* ---------- Bio ---------- */
+  .bio{padding:72px 0 8px}
+  .bio-row{display:flex;gap:56px;align-items:flex-start}
+  .bio-text{flex:1}
+  .bio-text p{font-size:19px;line-height:1.7;margin-bottom:24px;color:#2c3e4e}
+  .bio-photo{flex:0 0 34%;background:var(--gray-bg);border-radius:10px;padding:26px 18px 0;overflow:hidden}
+  .bio-photo img{width:100%;max-height:480px;object-fit:contain;object-position:bottom;margin:0 auto}
+  .quote{padding:56px 0 8px;text-align:center}
+  .quote blockquote{font-family:'Playfair Display',serif;font-size:31px;line-height:1.45;font-weight:600;color:var(--navy);max-width:820px;margin:0 auto}
+  .quote .rule{width:64px;height:3px;background:var(--gold);margin:30px auto 0}
+  .bio-more{padding:40px 0 8px}
+  .bio-more p{font-size:19px;line-height:1.7;margin-bottom:24px;color:#2c3e4e}
+
+  /* ---------- Sections ---------- */
+  .sections{padding:48px 0 80px}
+  .sections h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:36px;font-weight:600;margin:44px 0 26px}
+  .sections h2:first-child{margin-top:0}
+  .journey-item{margin-bottom:22px}
+  .journey-item .role{font-size:20px;font-weight:700;color:var(--ink)}
+  .journey-item .period{font-size:16px;color:var(--muted);margin-top:3px}
+  .edu-item{margin-bottom:20px}
+  .edu-item .school{font-size:20px;font-weight:700;color:var(--ink)}
+  .edu-item .detail{font-size:16px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .ventures{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+  .venture .name{font-size:19px;font-weight:700;color:var(--blue)}
+  .venture .desc{font-size:16px;color:var(--muted);margin-top:3px;line-height:1.55}
+
+  /* ---------- Let's Discuss ---------- */
+  .discuss{background:var(--navy-dark);padding:88px 24px;text-align:center}
+  .discuss h2{font-family:'Playfair Display',serif;color:#fff;font-size:44px;font-weight:600;margin-bottom:20px}
+  .discuss p{color:#c9d6e2;font-size:19px;line-height:1.6;max-width:720px;margin:0 auto 38px}
+  .discuss .row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:#fff;font-weight:700;
+       letter-spacing:.05em;text-transform:uppercase;font-size:17px;padding:15px 34px;border-radius:999px;transition:background .2s ease}
+  .btn:hover{background:var(--cyan-dark)}
+  .btn-wa{background:#22b358}
+  .btn-wa:hover{background:#1a8f47}
+  .discuss .links{margin-top:34px;color:#8fa6ba;font-size:15px}
+  .discuss .links a{color:#c9d6e2;font-weight:500}
+  .discuss .links a:hover{color:var(--gold)}
+
+  /* ---------- Footer ---------- */
+  footer{background:#071626;padding:30px 40px}
+  .footer-in{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+  .footer-in .logo img{height:42px;width:auto}
+  footer p{color:#8fa6ba;font-size:14px}
+
+  @media (max-width: 960px){
+    .header-in{padding:16px 20px}
+    nav{gap:22px}
+    nav a{font-size:14px}
+    .title-band h1{font-size:36px}
+    .bio-row{flex-direction:column}
+    .bio-photo{flex:none;width:min(84vw,360px);margin:0 auto}
+    .quote blockquote{font-size:24px}
+    .ventures{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="index.html#insights">Insights</a>
+    </nav>
+  </div>
+</header>
+
+<section class="title-band">
+  <div class="eyebrow">About</div>
+  <h1>Andika Pratama Zaid</h1>
+</section>
+
+<section class="bio">
+  <div class="wrap">
+    <div class="bio-row">
+      <div class="bio-text">
+        <p>Andika Pratama Zaid is a business development professional and founder from Indonesia, based in Pamulang, South Tangerang. Since 2018 he has founded and grown businesses across several industries, coordinating work between head office teams and operational sites and building partnerships that carry projects from plan to operation.</p>
+        <p>His career spans the energy, mining, and construction industries. At Eksis Energi Group, a nickel mining company, he served as Secretary to the Board of Directors and assistant to the CEO, handling board administration, corporate correspondence, and mining permit documentation, including exploration and production permits, work plans and budgets, and environmental documents filed with the Ministry of Energy and Mineral Resources.</p>
+        <p>He currently serves as a Business Development Specialist and assistant to the director at PT Modern Jaya Konstruksi, an EPC company, where his work covers new business opportunities, partnerships, and coordination across the company's project teams.</p>
+      </div>
+      <div class="bio-photo">
+        <img src="assets/foto-2-cutout.png" alt="Andika Pratama Zaid">
+      </div>
+    </div>
+
+    <div class="quote">
+      <blockquote>&ldquo;Good businesses are built on verified work, honest numbers, and partnerships that hold.&rdquo;</blockquote>
+      <div class="rule"></div>
+    </div>
+
+    <div class="bio-more">
+      <p>Alongside his role at Modern Jaya, Andika is building his own group of ventures. Zeed Enjiniring Construction is his planned construction company. ZEED Briquette Global, under PT. ZEED Continental Trade, exports coconut shell charcoal briquettes to buyers in the Middle East, Europe, and beyond. ZEEDRent is a heavy equipment rental marketplace for the Indonesian market, and PT Nusa Inteligensi Media develops AI video production for brands and creators.</p>
+      <p>He also writes and publishes. His books and ebooks cover education and artificial intelligence, business, and personal development, and his open data projects, built with Python and SQL, analyse Indonesian e-commerce, payment fraud, electric vehicle batteries, and the nickel industry. In his community, he serves as Manager Program of JAPALA, the nature activity community of Masjid At-Taqwa in Vila Pamulang.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sections">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu-item">
+      <div class="school">Universitas Budi Luhur, Jakarta</div>
+      <div class="detail">Master of Management (in progress)</div>
+    </div>
+    <div class="edu-item">
+      <div class="school">Universitas Muhammadiyah Prof. Dr. HAMKA, Jakarta</div>
+      <div class="detail">Bachelor of Engineering (S.T.) in Informatics Engineering, 2022</div>
+    </div>
+
+    <h2>Professional Journey</h2>
+    <div class="journey-item">
+      <div class="role">Business Development Specialist and Assistant to the Director, PT Modern Jaya Konstruksi</div>
+      <div class="period">(2024 – Present)</div>
+    </div>
+    <div class="journey-item">
+      <div class="role">Secretary to the Board of Directors and PA to the CEO, PT Eksis Energi Indonesia (Eksis Energi Group)</div>
+      <div class="period">(2022 – 2024)</div>
+    </div>
+    <div class="journey-item">
+      <div class="role">Founder, Dipo Group</div>
+      <div class="period">(2018 – 2023)</div>
+    </div>
+    <div class="journey-item">
+      <div class="role">Co-Founder and Chief Technology Officer, Indonesia Millennial Connect</div>
+      <div class="period">(2020 – 2023)</div>
+    </div>
+    <div class="journey-item">
+      <div class="role">System Analyst, Simian</div>
+      <div class="period">(2020 – 2022)</div>
+    </div>
+    <div class="journey-item">
+      <div class="role">Front End Developer, Avecena</div>
+      <div class="period">(2019)</div>
+    </div>
+
+    <h2>Ventures</h2>
+    <div class="ventures">
+      <div class="venture">
+        <div class="name">Zeed Enjiniring Construction</div>
+        <div class="desc">Planned construction company for building and infrastructure work.</div>
+      </div>
+      <div class="venture">
+        <div class="name">ZEED Briquette Global</div>
+        <div class="desc">Coconut shell charcoal briquette exports under PT. ZEED Continental Trade.</div>
+      </div>
+      <div class="venture">
+        <div class="name">ZEEDRent</div>
+        <div class="desc">Heavy equipment rental marketplace for Indonesia.</div>
+      </div>
+      <div class="venture">
+        <div class="name">PT Nusa Inteligensi Media</div>
+        <div class="desc">AI video production venture for brands and creators.</div>
+      </div>
+      <div class="venture">
+        <div class="name">ZaidWoodworks</div>
+        <div class="desc">Laser-engraved wooden souvenirs from a home workshop.</div>
+      </div>
+      <div class="venture">
+        <div class="name">Soto Warga Bahagia</div>
+        <div class="desc">Soto ayam eatery in Villa Pamulang, Soto Ayam Cuman Goceng.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="discuss" id="discuss">
+  <h2>Let&rsquo;s Discuss</h2>
+  <p>For partnerships, business development, and collaboration across construction, trade, and digital ventures, reach out through either channel below.</p>
+  <div class="row">
+    <a class="btn btn-wa" href="https://wa.me/6285714447951" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="mailto:andikaprata.zaid@gmail.com">Email</a>
+  </div>
+  <div class="links">
+    <a href="https://github.com/andikapratamazaid" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.kaggle.com/andikapratamazaid" target="_blank" rel="noopener">Kaggle</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <p>&copy; 2026 Andika Pratama Zaid. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
