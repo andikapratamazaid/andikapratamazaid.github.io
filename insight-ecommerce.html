@@ -117,7 +117,14 @@
   /* ---------- Insights ---------- */
   .insights{background:var(--gray-bg);padding:78px 0 84px}
   .insights h2{color:var(--blue);font-size:44px;font-weight:700;text-align:center;margin-bottom:52px}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .cards{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .insights .card{flex:0 0 300px;scroll-snap-align:start}
+  .slider-wrap{position:relative}
+  .sl-btn{position:absolute;top:36%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(15,34,57,.18);background:#fff;color:var(--blue);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(16,42,67,.18);display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+  .sl-btn:hover{background:var(--gold);color:#0f2239}
+  .sl-btn.prev{left:-14px}
+  .sl-btn.next{right:-14px}
   .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(16,42,67,.08);display:flex;flex-direction:column}
   .card .thumb{position:relative;height:158px;overflow:hidden}
   .card .thumb img{width:100%;height:100%;object-fit:cover}
@@ -182,11 +189,12 @@
     .social-row{flex-wrap:wrap;gap:14px}
     .icon-btn{width:56px;height:56px}
     .icon-btn:active{background:#1b3a5c;border-color:var(--gold)}
-    .cards{grid-template-columns:1fr 1fr}
+    .insights .card{flex-basis:47%}
     .insights h2{font-size:34px}
   }
   @media (max-width: 560px){
-    .cards{grid-template-columns:1fr}
+    .insights .card{flex-basis:84%}
+    .sl-btn{display:none}
   }
 
   @media (max-width: 960px){
@@ -219,6 +227,8 @@
 .art-title{font-family:'Playfair Display',serif;color:#fff;font-size:42px;line-height:1.22;font-weight:600;margin:14px 0 10px}
 .art-meta{color:#aebdd0;font-size:14px;margin-bottom:28px}
 .art-hero img{width:100%;border-radius:14px;display:block}
+.art-hero.book-cover{max-width:330px;margin:4px auto 0}
+.art-hero.book-cover img{box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .art-body{margin-top:30px}
 .art-body p{color:#e9eff6;font-size:18px;line-height:1.78;margin:0 0 20px;font-weight:300}
 .art-body p strong{font-weight:600;color:#fff}
@@ -242,7 +252,7 @@
 
 <header>
   <div class="header-in">
-    <a class="logo" href="#home"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
     <nav>
       <a href="index.html" data-i18n="nav_home">Home</a>
       <a href="about.html" data-i18n="nav_about">About</a>
@@ -269,7 +279,8 @@
     <div class="art-hero"><img src="assets/insight-1.png" alt="E-commerce analysis chart"></div>
     <div class="art-body">
 
-      <p>Indonesia's online shoppers leave a clear trail. I cleaned and joined <strong>20,848 e-commerce orders</strong> recorded between December 2023 and November 2025, drawn from two public datasets, and followed the money from checkout to delivery. Completed orders add up to <strong>Rp1,051,466,307 in revenue</strong>, and three patterns stand out.</p>
+      <h3>The case</h3>
+      <p>Anyone selling online in Indonesia drowns in dashboards, yet three basic questions decide whether a store survives: how do buyers actually pay, who physically carries the goods, and who ever comes back for a second order? To answer them with evidence instead of habit, I cleaned and joined <strong>20,848 e-commerce orders</strong> recorded between December 2023 and November 2025, drawn from two public datasets, and followed the money from checkout to doorstep. Completed orders add up to <strong>Rp1,051,466,307 in revenue</strong>, and three patterns stand out.</p>
       <h3>Cash still rules the checkout</h3>
       <p><strong>55.3% of orders were paid cash on delivery.</strong> Cards and e-wallets keep growing, but for most buyers the safest payment is still cash at the door. For sellers that means two practical things: cash flow arrives late, and every COD order carries a higher risk of refusal at delivery. Pricing, confirmation flows, and courier coordination all have to be designed around that reality, not around how we wish people paid.</p>
       <h3>One courier carries almost everything</h3>
@@ -277,7 +288,8 @@
 
       <h3>Repeat buyers are a small, valuable core</h3>
       <p>An RFM segmentation of the repeat-buyer base, scoring recency, frequency, and monetary value, separates a small group of loyal, high-value customers from a long tail of one-time buyers. The loyal core is where retention spending actually pays back; the one-time majority is an acquisition and first-experience problem. Treating both groups with the same promotion is how marketing budgets quietly leak.</p>
-      <p>The full analysis, including the RFM segments and the shipping breakdown, is published as an open project. Every figure in this article can be traced back to the notebook.</p>
+      <h3>The core insight</h3>
+      <p>Read together, the three patterns describe a trust economy. COD is not backwardness; it is a trust technology, payment released only when the goods are physically in hand. A single dominant courier is not just efficiency; it is a strategic dependency that deserves a contingency plan. And the small loyal core is not a vanity metric; it is where profit actually concentrates. The full analysis, including the RFM segments and the shipping breakdown, is published as an open project, and every figure in this article can be traced back to the notebook.</p>
 
 <figure class="art-fig"><img src="assets/insight-ecommerce-chart.png" alt="Monthly e-commerce revenue trend"><figcaption>Monthly completed-order revenue across the two years covered by the data.</figcaption></figure>
     </div>
@@ -287,7 +299,6 @@
       <a class="al-btn" href="https://github.com/andikapratamazaid/indonesia-ecommerce-rfm" target="_blank" rel="noopener">GitHub Repository</a>
       <a class="al-btn ghost" href="https://www.kaggle.com/code/andikapratamazaid/indonesia-e-commerce-sales-shipping-rfm" target="_blank" rel="noopener">Kaggle Notebook</a>
     </div>
-    <a class="art-back" href="index.html#insights">&larr; Back to Latest Insights</a>
   </div>
 </main>
 <section class="insights">
@@ -309,7 +320,7 @@
 
 <footer>
   <div class="footer-in">
-    <a class="logo" href="#home"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
     <p data-i18n="foot_rights">&copy; Andika Pratama Zaid</p>
   </div>
 </footer>
@@ -331,7 +342,13 @@
     {t:"What 20,848 E-Commerce Orders Say About How Indonesia Shops",k:"Data",u:"insight-ecommerce.html",w:"ecommerce rfm belanja online data cod spx"},
     {t:"Which Claude Wrote This? Fingerprinting Five Language Models",k:"AI",u:"insight-ntl.html",w:"llm claude ai nlp name that llm"},
     {t:"Auditing an AI-Annotated EV Dataset Before Trusting Its Scores",k:"Data",u:"insight-spklu.html",w:"ev spklu baterai soh motor listrik"},
-    {t:"THREE LEVERS: Education, Energy, and Narrative",k:"Book",u:"insight-three-levers.html",w:"buku tiga tuas three levers gita wirjawan pendidikan energi narasi"},
+    {t:"Chasing Fraud in 6.36 Million Mobile-Money Transactions",k:"Data",u:"insight-paysim.html",w:"paysim fraud deteksi penipuan mobile money machine learning"},
+{t:"A Turbofan Data Pipeline That Matches NASA's Ground Truth",k:"Data",u:"insight-cmapss.html",w:"cmapss turbofan nasa pipeline airflow data engineering rul"},
+{t:"Mapping Indonesia's Nickel Smelters: 51 Plants, One Database",k:"Data",u:"insight-nickel.html",w:"nikel smelter hpal rkef database industri"},
+{t:"GURU 5.0: Teachers, Side by Side with AI",k:"Book",u:"insight-guru.html",w:"guru 5.0 ebook ai guru pendidikan bilingual"},
+{t:"Perubahan Besar di Lorong: A Blueprint for Traditional Markets",k:"Book",u:"insight-lorong.html",w:"perubahan besar di lorong pasar tradisional umkm buku"},
+{t:"SELAIN ULTRAMAN DILARANG MASUK!!: A Novel About Starting Over",k:"Book",u:"insight-ultraman.html",w:"selain ultraman dilarang masuk novel rizky fiksi"},
+{t:"THREE LEVERS: Education, Energy, and Narrative",k:"Book",u:"insight-three-levers.html",w:"buku tiga tuas three levers gita wirjawan pendidikan energi narasi"},
     {t:"GURU 5.0: Berdampingan dengan AI di Kelas Indonesia",k:"Book",u:"portofolio.html#buku",w:"guru ebook ai mengajar pendidikan"},
     {t:"SELAIN ULTRAMAN DILARANG MASUK!!",k:"Book",u:"portofolio.html#buku",w:"novel ultraman buku fiksi"},
     {t:"Portofolio: Semua Project",k:"Portfolio",u:"portofolio.html",w:"project karya portofolio data ai web"},
@@ -452,6 +469,9 @@ apply(start);
   document.addEventListener('click',function(e){if(header.classList.contains('nav-open')&&!header.contains(e.target))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
+</script>
+<script>
+(function(){var t=document.getElementById('insSlider');if(!t)return;function step(){return Math.min(t.clientWidth*0.85,660)}var p=document.querySelector('.sl-btn.prev'),n=document.querySelector('.sl-btn.next');if(p){p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})})}if(n){n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})})}})();
 </script>
 </body>
 </html>

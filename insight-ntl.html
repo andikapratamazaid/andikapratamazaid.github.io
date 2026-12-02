@@ -117,7 +117,14 @@
   /* ---------- Insights ---------- */
   .insights{background:var(--gray-bg);padding:78px 0 84px}
   .insights h2{color:var(--blue);font-size:44px;font-weight:700;text-align:center;margin-bottom:52px}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .cards{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .insights .card{flex:0 0 300px;scroll-snap-align:start}
+  .slider-wrap{position:relative}
+  .sl-btn{position:absolute;top:36%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(15,34,57,.18);background:#fff;color:var(--blue);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(16,42,67,.18);display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+  .sl-btn:hover{background:var(--gold);color:#0f2239}
+  .sl-btn.prev{left:-14px}
+  .sl-btn.next{right:-14px}
   .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(16,42,67,.08);display:flex;flex-direction:column}
   .card .thumb{position:relative;height:158px;overflow:hidden}
   .card .thumb img{width:100%;height:100%;object-fit:cover}
@@ -182,11 +189,12 @@
     .social-row{flex-wrap:wrap;gap:14px}
     .icon-btn{width:56px;height:56px}
     .icon-btn:active{background:#1b3a5c;border-color:var(--gold)}
-    .cards{grid-template-columns:1fr 1fr}
+    .insights .card{flex-basis:47%}
     .insights h2{font-size:34px}
   }
   @media (max-width: 560px){
-    .cards{grid-template-columns:1fr}
+    .insights .card{flex-basis:84%}
+    .sl-btn{display:none}
   }
 
   @media (max-width: 960px){
@@ -219,6 +227,8 @@
 .art-title{font-family:'Playfair Display',serif;color:#fff;font-size:42px;line-height:1.22;font-weight:600;margin:14px 0 10px}
 .art-meta{color:#aebdd0;font-size:14px;margin-bottom:28px}
 .art-hero img{width:100%;border-radius:14px;display:block}
+.art-hero.book-cover{max-width:330px;margin:4px auto 0}
+.art-hero.book-cover img{box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .art-body{margin-top:30px}
 .art-body p{color:#e9eff6;font-size:18px;line-height:1.78;margin:0 0 20px;font-weight:300}
 .art-body p strong{font-weight:600;color:#fff}
@@ -242,7 +252,7 @@
 
 <header>
   <div class="header-in">
-    <a class="logo" href="#home"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
     <nav>
       <a href="index.html" data-i18n="nav_home">Home</a>
       <a href="about.html" data-i18n="nav_about">About</a>
@@ -269,13 +279,16 @@
     <div class="art-hero"><img src="assets/insight-ntl.png" alt="Language model style fingerprint chart"></div>
     <div class="art-body">
 
-      <p>Five versions of Claude answered the same <strong>1,000 prompts</strong>. Could a simple classifier tell which model wrote which answer, from style alone? The dataset holds <strong>4,998 paragraphs</strong> across 17 domains, published as the companion data of the Name That LLM competition, and it turns out every model leaves fingerprints.</p>
+      <h3>The case</h3>
+      <p>AI text is now everywhere, and with it comes a practical question: can we tell which model wrote a given passage? The answer matters for auditing model behaviour, for checking whether a vendor quietly swapped the model behind an API, and for evaluating systems that grade or rank AI output. Five versions of Claude answered the same <strong>1,000 prompts</strong>. Could a simple classifier tell which model wrote which answer, from style alone? The dataset holds <strong>4,998 paragraphs</strong> across 17 domains, published as the companion data of the Name That LLM competition, and it turns out every model leaves fingerprints.</p>
       <h3>A deliberately simple baseline</h3>
       <p>I used character n-gram TF-IDF features with logistic regression, no fine-tuning, no embeddings. Character patterns capture the small habits that distinguish writers: punctuation rhythm, spacing, favourite transitions, how lists get introduced. The evaluation split matters as much as the model: I split <strong>by prompt</strong>, so the classifier never sees the same question in training and testing. A random split would leak and flatter the score.</p>
       <h3>The honest result</h3>
       <p>The baseline reaches <strong>0.464 balanced accuracy</strong> against a chance level of 0.20. The published benchmark, a LoRA fine-tuned model built for this task, reaches 0.69. That gap is the real finding: style is a genuine, measurable signal, and a weekend baseline captures much of it, but the last stretch belongs to models that learn representations, not word counts. The confusion matrix below shows where the five models blur into each other.</p>
 
       <p>Why does this matter beyond a competition? As AI text becomes the default, knowing whether a model has a recognisable voice, and how much of that voice a simple method can read, is basic literacy for anyone evaluating, auditing, or buying language models.</p>
+      <h3>The core insight</h3>
+      <p>The lesson I take from this project is about evaluation design, not model size. The split by prompt is the difference between measuring style and measuring memory, and the simple baseline is what makes the benchmark's 0.69 meaningful: without an honest floor, a strong score is just a number. Style turns out to be a real fingerprint, but a shallow one, legible to word counts up to a point and then only to models that learn deeper representations.</p>
 
 <figure class="art-fig"><img src="assets/insight-ntl-chart.png" alt="Confusion matrix of the five Claude models"><figcaption>Confusion matrix on the per-prompt test split. Sibling models are the hardest to separate.</figcaption></figure>
     </div>
@@ -285,16 +298,15 @@
       <a class="al-btn" href="https://github.com/andikapratamazaid/ntl-llm-fingerprint" target="_blank" rel="noopener">GitHub Repository</a>
       <a class="al-btn ghost" href="https://www.kaggle.com/code/andikapratamazaid/name-that-llm-which-claude-wrote-it" target="_blank" rel="noopener">Kaggle Notebook</a>
     </div>
-    <a class="art-back" href="index.html#insights">&larr; Back to Latest Insights</a>
   </div>
 </main>
 <section class="insights">
   <div class="wrap">
     <h2>More Insights</h2>
     <div class="cards">
-      <article class="card"><a href="insight-ecommerce.html"><div class="thumb"><img src="assets/insight-1.png" alt="E-commerce analysis chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>What 20,848 E-Commerce Orders Say About How Indonesia Shops</h3></a></article>
       <article class="card"><a href="insight-three-levers.html"><div class="thumb"><img src="assets/insight-tigatuas.png" alt="THREE LEVERS book cover"><span class="pill" data-i18n="pill_book">Book</span></div><h3>THREE LEVERS: Education, Energy, and Narrative</h3></a></article>
       <article class="card"><a href="insight-spklu.html"><div class="thumb"><img src="assets/insight-4.png" alt="EV battery data chart"><span class="pill" data-i18n="pill_data">Data</span></div><h3>Auditing an AI-Annotated EV Dataset Before Trusting Its Scores</h3></a></article>
+      <article class="card"><a href="insight-paysim.html"><div class="thumb"><img src="assets/insight-paysim.png" alt="Fraud detection precision-recall curves"><span class="pill" data-i18n="pill_data">Data</span></div><h3>Chasing Fraud in 6.36 Million Mobile-Money Transactions</h3></a></article>
     </div>
   </div>
 </section>
@@ -307,7 +319,7 @@
 
 <footer>
   <div class="footer-in">
-    <a class="logo" href="#home"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
+    <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
     <p data-i18n="foot_rights">&copy; Andika Pratama Zaid</p>
   </div>
 </footer>
@@ -329,7 +341,13 @@
     {t:"What 20,848 E-Commerce Orders Say About How Indonesia Shops",k:"Data",u:"insight-ecommerce.html",w:"ecommerce rfm belanja online data cod spx"},
     {t:"Which Claude Wrote This? Fingerprinting Five Language Models",k:"AI",u:"insight-ntl.html",w:"llm claude ai nlp name that llm"},
     {t:"Auditing an AI-Annotated EV Dataset Before Trusting Its Scores",k:"Data",u:"insight-spklu.html",w:"ev spklu baterai soh motor listrik"},
-    {t:"THREE LEVERS: Education, Energy, and Narrative",k:"Book",u:"insight-three-levers.html",w:"buku tiga tuas three levers gita wirjawan pendidikan energi narasi"},
+    {t:"Chasing Fraud in 6.36 Million Mobile-Money Transactions",k:"Data",u:"insight-paysim.html",w:"paysim fraud deteksi penipuan mobile money machine learning"},
+{t:"A Turbofan Data Pipeline That Matches NASA's Ground Truth",k:"Data",u:"insight-cmapss.html",w:"cmapss turbofan nasa pipeline airflow data engineering rul"},
+{t:"Mapping Indonesia's Nickel Smelters: 51 Plants, One Database",k:"Data",u:"insight-nickel.html",w:"nikel smelter hpal rkef database industri"},
+{t:"GURU 5.0: Teachers, Side by Side with AI",k:"Book",u:"insight-guru.html",w:"guru 5.0 ebook ai guru pendidikan bilingual"},
+{t:"Perubahan Besar di Lorong: A Blueprint for Traditional Markets",k:"Book",u:"insight-lorong.html",w:"perubahan besar di lorong pasar tradisional umkm buku"},
+{t:"SELAIN ULTRAMAN DILARANG MASUK!!: A Novel About Starting Over",k:"Book",u:"insight-ultraman.html",w:"selain ultraman dilarang masuk novel rizky fiksi"},
+{t:"THREE LEVERS: Education, Energy, and Narrative",k:"Book",u:"insight-three-levers.html",w:"buku tiga tuas three levers gita wirjawan pendidikan energi narasi"},
     {t:"GURU 5.0: Berdampingan dengan AI di Kelas Indonesia",k:"Book",u:"portofolio.html#buku",w:"guru ebook ai mengajar pendidikan"},
     {t:"SELAIN ULTRAMAN DILARANG MASUK!!",k:"Book",u:"portofolio.html#buku",w:"novel ultraman buku fiksi"},
     {t:"Portofolio: Semua Project",k:"Portfolio",u:"portofolio.html",w:"project karya portofolio data ai web"},
@@ -450,6 +468,9 @@ apply(start);
   document.addEventListener('click',function(e){if(header.classList.contains('nav-open')&&!header.contains(e.target))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
+</script>
+<script>
+(function(){var t=document.getElementById('insSlider');if(!t)return;function step(){return Math.min(t.clientWidth*0.85,660)}var p=document.querySelector('.sl-btn.prev'),n=document.querySelector('.sl-btn.next');if(p){p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})})}if(n){n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})})}})();
 </script>
 </body>
 </html>
