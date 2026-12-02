@@ -64,6 +64,9 @@
   html.js .rv-l{transform:translateX(-38px)}
   html.js .rv-r{transform:translateX(38px)}
   html.js .rv.in{opacity:1;transform:none}
+  .hero-photo img{animation:heroZoom 2.8s ease-out 1s both;transform-origin:50% 100%}
+  @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
   @media (prefers-reduced-motion:reduce){#preloader{display:none}#pageTrans{display:none}html.js .rv{opacity:1;transform:none;transition:none}}
   .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;transition:padding .3s ease}
   .header-in .logo img{height:42px;width:auto}
