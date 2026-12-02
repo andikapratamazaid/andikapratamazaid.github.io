@@ -676,8 +676,8 @@ function card(p){
   return '<article class="card"><div class="th2"><span class="tic '+CN[p.cat]+'">'+IC(CI[p.cat])+'</span><span class="tcat">'+esc(CAT[p.cat])+'</span></div><div class="cb"><h3>'+esc(p.t)+"</h3><p>"+esc(p.d)+'</p><div class="meta">'+m+"</div>"+a+"</article>";
 }
 document.getElementById("skills").innerHTML=SK.map(function(s){return "<li>"+IC(s[0])+s[1]+"</li>"}).join("");
-document.getElementById("feat-ai").innerHTML=P.filter(function(p){return p.f&&p.cat=="ai"}).map(card).join("");
-document.getElementById("feat-data").innerHTML=P.filter(function(p){return p.f&&p.cat=="data"}).map(card).join("");
+document.getElementById("feat-ai").innerHTML=P.filter(function(p){return p.f&&p.cat=="ai"}).slice(0,3).map(card).join("");
+document.getElementById("feat-data").innerHTML=P.filter(function(p){return p.f&&p.cat=="data"}).slice(0,3).map(card).join("");
 var all=P.concat(PROD,BK.map(function(b){return {t:b.t,d:b.sub||b.d,cat:"book",tech:[b.lab],u:b.buy?"https://lynk.id/omzethack":"",l:"Lihat di Lynk.id"}}));
 var CATD={
  data:{t:"Data",d:"Analisis data dan dataset yang bisa diverifikasi di GitHub.",c:["#1B3A5C","#0F2239"],i:"chart",u:"project"},
