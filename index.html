@@ -30,11 +30,11 @@
   /* ---------- Header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s ease,box-shadow .3s ease}
   header.scrolled{background:var(--navy);box-shadow:0 6px 24px rgba(4,12,24,.35)}
-  header.scrolled .header-in{padding-top:12px;padding-bottom:12px}
-  .header-in{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;transition:padding .3s ease}
-  .header-in .logo img{height:56px;width:auto}
+  header.scrolled .header-in{padding-top:8px;padding-bottom:8px}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;transition:padding .3s ease}
+  .header-in .logo img{height:42px;width:auto}
   nav{display:flex;align-items:center;gap:42px}
-  nav a{color:#fff;font-size:17px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  nav a{color:#fff;font-size:15.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
   nav a.active{color:var(--gold)}
   nav a:hover{color:var(--gold)}
   nav .search{color:#fff;display:flex}
@@ -107,8 +107,8 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 960px){
-    .header-in{padding:14px 16px}
-    .header-in .logo img{height:34px}
+    .header-in{padding:10px 16px}
+    .header-in .logo img{height:32px}
     nav{gap:16px}
     nav a{font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
     .hero-in{flex-direction:column-reverse;align-items:center;padding:96px 20px 0;min-height:0}
