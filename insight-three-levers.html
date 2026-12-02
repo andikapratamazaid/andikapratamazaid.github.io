@@ -30,7 +30,7 @@
   /* ---------- Header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s ease,box-shadow .3s ease}
   header.scrolled{background:var(--navy);box-shadow:0 6px 24px rgba(4,12,24,.35)}
-  header.scrolled .header-in{padding-top:8px;padding-bottom:8px}
+  header.scrolled .header-in{padding-top:6px;padding-bottom:6px}
   nav button.search{background:none;border:0;cursor:pointer;padding:4px}
   .search-overlay{position:fixed;inset:0;z-index:200;background:rgba(5,14,26,.97);display:flex;flex-direction:column;align-items:center;padding:110px 24px 40px;opacity:0;pointer-events:none;transition:opacity .25s ease}
   .search-overlay.open{opacity:1;pointer-events:auto}
@@ -46,13 +46,13 @@
   .search-empty{color:#8fa6ba;text-align:center;padding:14px;font-size:16px}
   body.no-scroll{overflow:hidden}
   nav{position:relative}
-  .lang-btn{background:none;border:0;cursor:pointer;color:#fff;display:flex;align-items:center;gap:6px;padding:4px;font:600 13px 'Roboto',sans-serif}
+  .lang-btn{background:none;border:0;cursor:pointer;color:#fff;display:flex;align-items:center;gap:6px;padding:4px;font:600 12px 'Roboto',sans-serif}
   .lang-menu{position:absolute;top:calc(100% + 12px);inset-inline-end:0;min-width:216px;background:#0d1d31;border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 16px 32px -12px rgba(0,0,0,.5);padding:6px;z-index:90}
   .lang-menu button{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;border-radius:8px;color:#fff;font:500 14.5px 'Roboto',sans-serif;padding:9px 10px;cursor:pointer;text-align:start}
   .lang-menu button:hover{background:rgba(255,255,255,.08)}
   .lang-menu button.on{background:rgba(242,176,30,.18);color:var(--gold)}
   .lang-menu .flag{width:22px;height:16px;object-fit:cover;border-radius:2px;flex:none}
-  .lang-btn img{width:22px;height:16px;object-fit:cover;border-radius:2px;display:block}
+  .lang-btn img{width:20px;height:15px;object-fit:cover;border-radius:2px;display:block}
   @media (max-width:560px){.lang-btn .cur{display:none}}
   .search-label{display:none}
   .burger{display:none;background:none;border:0;cursor:pointer;padding:8px 4px;flex-direction:column;justify-content:center;gap:5px}
@@ -74,14 +74,14 @@
   @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
   @media (prefers-reduced-motion:reduce){#preloader{display:none}#pageTrans{display:none}html.js .rv{opacity:1;transform:none;transition:none}}
-  .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;transition:padding .3s ease}
-  .header-in .logo img{height:42px;width:auto}
-  nav{display:flex;align-items:center;gap:42px}
-  nav a{color:#fff;font-size:15.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:9px 40px;transition:padding .3s ease}
+  .header-in .logo img{height:33px;width:auto}
+  nav{display:flex;align-items:center;gap:34px}
+  nav a{color:#fff;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
   nav a.active{color:var(--gold)}
   nav a:hover{color:var(--gold)}
   nav .search{color:#fff;display:flex}
-  nav .search svg{width:21px;height:21px;fill:#fff}
+  nav .search svg{width:19px;height:19px;fill:#fff}
 
   /* ---------- Hero ---------- */
   .hero{position:relative;background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat;overflow:hidden}
@@ -160,11 +160,11 @@
   /* ---------- Responsive ---------- */
   @media (max-width: 960px){
     .header-in{padding:10px 16px}
-    .header-in .logo img{height:32px}
+    .header-in .logo img{height:28px}
     nav{gap:16px}
     nav a{font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
     .header-in{padding:10px 12px}
-    .header-in .logo img{height:27px}
+    .header-in .logo img{height:24px}
     nav{gap:11px}
     nav a{font-size:11.5px;padding:6px 0}
     nav button.search{padding:6px 2px}
