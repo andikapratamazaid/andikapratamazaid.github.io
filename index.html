@@ -199,6 +199,16 @@
     .lang-btn{padding:12px 22px;font-size:15px;justify-content:flex-start;width:100%}
     .lang-menu{position:static;box-shadow:none;border:0;background:transparent;padding:2px 14px 6px;min-width:0}
   }
+
+  @media (max-width: 960px){
+    .hero-in{position:relative;min-height:560px;padding:100px 22px 36px;justify-content:flex-end;align-items:center}
+    .hero-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,34,57,.02) 38%,rgba(15,34,57,.52) 74%,rgba(15,34,57,.8));z-index:1}
+    .hero-photo{position:absolute;inset:0;width:auto;margin:0;height:100%;z-index:0}
+    .hero-photo img{width:100%;height:100%;object-fit:contain;object-position:bottom center}
+    .hero-text{position:relative;z-index:2;padding-bottom:0;text-align:center}
+    .hero-name{font-size:24px}
+    .hero-statement{font-size:27px}
+  }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
