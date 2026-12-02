@@ -31,6 +31,20 @@
   header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s ease,box-shadow .3s ease}
   header.scrolled{background:var(--navy);box-shadow:0 6px 24px rgba(4,12,24,.35)}
   header.scrolled .header-in{padding-top:8px;padding-bottom:8px}
+  nav button.search{background:none;border:0;cursor:pointer;padding:4px}
+  .search-overlay{position:fixed;inset:0;z-index:200;background:rgba(5,14,26,.97);display:flex;flex-direction:column;align-items:center;padding:110px 24px 40px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .search-overlay.open{opacity:1;pointer-events:auto}
+  .search-box{width:min(860px,100%);position:relative}
+  .search-box input{width:100%;box-sizing:border-box;background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:10px;color:#fff;font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,50px);text-align:center;padding:16px 58px 16px 18px;outline:none}
+  .search-box input::placeholder{color:rgba(255,255,255,.55)}
+  .search-close{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:36px;line-height:1;cursor:pointer;padding:6px}
+  .search-results{width:min(860px,100%);margin-top:26px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+  .search-results a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 18px;border-radius:10px;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+  .search-results a:hover{background:rgba(242,176,30,.16);border-color:rgba(242,176,30,.45)}
+  .search-results .t{font-size:17px;font-weight:500}
+  .search-results .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  .search-empty{color:#8fa6ba;text-align:center;padding:14px;font-size:16px}
+  body.no-scroll{overflow:hidden}
   .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;transition:padding .3s ease}
   .header-in .logo img{height:42px;width:auto}
   nav{display:flex;align-items:center;gap:42px}
@@ -134,7 +148,6 @@
   }
   @media (max-width: 560px){
     .cards{grid-template-columns:1fr}
-    nav .search{display:none}
   }
 </style>
 </head>
@@ -147,9 +160,9 @@
       <a href="#home" class="active">Home</a>
       <a href="about.html">About</a>
       <a href="#insights">Insights</a>
-      <span class="search" aria-hidden="true">
+      <button type="button" class="search" id="searchBtn" aria-label="Search">
         <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
-      </span>
+      </button>
     </nav>
   </div>
 </header>
@@ -253,6 +266,56 @@
 
 <script>
 (function(){var h=document.querySelector('header');function f(){if(window.scrollY>40){h.classList.add('scrolled')}else{h.classList.remove('scrolled')}}window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search..." autocomplete="off" aria-label="Search this site">
+    <button type="button" class="search-close" id="searchClose" aria-label="Close search">&times;</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+<script>
+(function(){
+  var DATA=[
+    {t:"What 20,848 E-Commerce Orders Say About How Indonesia Shops",k:"Data",u:"https://github.com/andikapratamazaid/indonesia-ecommerce-rfm",w:"ecommerce rfm belanja online data cod spx"},
+    {t:"Which Claude Wrote This? Fingerprinting Five Language Models",k:"AI",u:"https://github.com/andikapratamazaid/ntl-llm-fingerprint",w:"llm claude ai nlp name that llm"},
+    {t:"Auditing an AI-Annotated EV Dataset Before Trusting Its Scores",k:"Data",u:"https://github.com/andikapratamazaid/spklu-battery-soh-prediction",w:"ev spklu baterai soh motor listrik"},
+    {t:"THREE LEVERS: Education, Energy, and Narrative",k:"Book",u:"portofolio.html#buku",w:"buku tiga tuas three levers gita wirjawan pendidikan energi narasi"},
+    {t:"GURU 5.0: Berdampingan dengan AI di Kelas Indonesia",k:"Book",u:"portofolio.html#buku",w:"guru ebook ai mengajar pendidikan"},
+    {t:"SELAIN ULTRAMAN DILARANG MASUK!!",k:"Book",u:"portofolio.html#buku",w:"novel ultraman buku fiksi"},
+    {t:"Portofolio: Semua Project",k:"Portfolio",u:"portofolio.html",w:"project karya portofolio data ai web"},
+    {t:"Keahlian & Fokus",k:"Portfolio",u:"portofolio.html#expertise",w:"keahlian skill fokus ventures partnerships agribusiness"},
+    {t:"Buku & Ebook",k:"Portfolio",u:"portofolio.html#buku",w:"buku ebook novels"},
+    {t:"About: Education",k:"About",u:"about.html#education",w:"pendidikan education budi luhur uhamka"},
+    {t:"About: Professional Journey",k:"About",u:"about.html#journey",w:"pengalaman karir journey modern jaya eksis simian"},
+    {t:"About: Ventures",k:"About",u:"about.html#ventures",w:"usaha ventures bisnis zeed nusa"},
+    {t:"ZEED Briquette Global",k:"Venture",u:"https://andikapratamazaid.github.io/website-zeed-briquette-global/",w:"briket ekspor arang batok kelapa shisha bbq"},
+    {t:"ZEEDRent: Rental Alat Berat",k:"Venture",u:"https://andikapratamazaid.github.io/website-zeedrent/",w:"sewa rental alat berat excavator crane"},
+    {t:"Zeed Enjiniring Construction",k:"Venture",u:"https://andikapratamazaid.github.io/website-zeed-enjiniring/",w:"konstruksi zeed enjiniring"},
+    {t:"Kasir Soto Warga Bahagia",k:"Venture",u:"https://andikapratamazaid.github.io/kasir-soto-warga-bahagia/",w:"soto pos kasir warga bahagia"},
+    {t:"GitHub: andikapratamazaid",k:"Profile",u:"https://github.com/andikapratamazaid",w:"github code repository"},
+    {t:"Kaggle: andikapratamazaid",k:"Profile",u:"https://www.kaggle.com/andikapratamazaid",w:"kaggle dataset notebook"},
+    {t:"LinkedIn: Andika Pratama Zaid",k:"Profile",u:"https://www.linkedin.com/in/andikapratamazaid",w:"linkedin profil"},
+    {t:"Let's Discuss: WhatsApp",k:"Contact",u:"https://wa.me/6285714447951",w:"kontak hubungi whatsapp discuss chat"}
+  ];
+  var ov=document.getElementById('searchOverlay'),inp=document.getElementById('searchInput'),res=document.getElementById('searchResults');
+  function render(q){
+    q=(q||'').trim().toLowerCase();res.innerHTML='';
+    if(!q){res.innerHTML='<div class="search-empty">Ketik kata kunci: project, buku, data, AI, usaha, kontak.</div>';return;}
+    var hits=DATA.filter(function(d){return (d.t+' '+d.k+' '+d.w).toLowerCase().indexOf(q)>-1;}).slice(0,8);
+    if(!hits.length){res.innerHTML='<div class="search-empty">Tidak ditemukan. Coba kata kunci lain.</div>';return;}
+    hits.forEach(function(d){var a=document.createElement('a');a.href=d.u;if(/^https?:/.test(d.u)){a.target='_blank';a.rel='noopener';}a.innerHTML='<span class="t"></span><span class="k"></span>';a.querySelector('.t').textContent=d.t;a.querySelector('.k').textContent=d.k;res.appendChild(a);});
+  }
+  function open(){ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.classList.add('no-scroll');render('');setTimeout(function(){inp.focus();},60);}
+  function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.classList.remove('no-scroll');inp.value='';}
+  document.getElementById('searchBtn').addEventListener('click',open);
+  document.getElementById('searchClose').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close();});
+  inp.addEventListener('input',function(){render(inp.value);});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=res.querySelector('a');if(f)window.location.href=f.href;}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))close();});
+})();
 </script>
 </body>
 </html>
