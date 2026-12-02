@@ -26,7 +26,7 @@
   .wrap{max-width:1100px;margin:0 auto;padding:0 32px}
 
   /* ---------- Header ---------- */
-  header{background:var(--navy)}
+  header{background:transparent}
   .header-in{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;max-width:1340px;margin:0 auto}
   .header-in .logo img{height:56px;width:auto}
   nav{display:flex;align-items:center;gap:42px}
@@ -35,7 +35,12 @@
   nav a:hover{color:var(--gold)}
 
   /* ---------- Title ---------- */
-  .title-band{background:var(--navy);padding:26px 0 64px;text-align:center}
+  .top-bg{background:var(--navy) url('assets/bg-office.jpg') center/cover no-repeat}
+  .title-band{padding:26px 0 64px;text-align:center}
+  .title-band .pills{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .title-band .pills a{background:var(--navy);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:12px 26px;border-radius:999px}
+  .title-band .pills a:hover{background:#1b3a5c}
+  .sections h2{scroll-margin-top:28px}
   .title-band .eyebrow{color:var(--gold);font-size:16px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
   .title-band h1{font-family:'Playfair Display',serif;color:#fff;font-size:52px;font-weight:600}
 
@@ -104,6 +109,7 @@
 </head>
 <body>
 
+<div class="top-bg">
 <header>
   <div class="header-in">
     <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Andika Pratama Zaid"></a>
@@ -118,7 +124,13 @@
 <section class="title-band">
   <div class="eyebrow">About</div>
   <h1>Andika Pratama Zaid</h1>
+  <div class="pills">
+    <a href="#education">Education</a>
+    <a href="#journey">Professional Journey</a>
+    <a href="#ventures">Ventures</a>
+  </div>
 </section>
+</div>
 
 <section class="bio">
   <div class="wrap">
@@ -147,7 +159,7 @@
 
 <section class="sections">
   <div class="wrap">
-    <h2>Education</h2>
+    <h2 id="education">Education</h2>
     <div class="edu-item">
       <div class="school">Universitas Budi Luhur, Jakarta</div>
       <div class="detail">Master of Management (in progress)</div>
@@ -157,7 +169,7 @@
       <div class="detail">Bachelor of Engineering (S.T.) in Informatics Engineering, 2022</div>
     </div>
 
-    <h2>Professional Journey</h2>
+    <h2 id="journey">Professional Journey</h2>
     <div class="journey-item">
       <div class="role">Business Development Specialist and Assistant to the Director, PT Modern Jaya Konstruksi</div>
       <div class="period">(2024 – Present)</div>
@@ -183,7 +195,7 @@
       <div class="period">(2019)</div>
     </div>
 
-    <h2>Ventures</h2>
+    <h2 id="ventures">Ventures</h2>
     <div class="ventures">
       <div class="venture">
         <div class="name">Zeed Enjiniring Construction</div>
