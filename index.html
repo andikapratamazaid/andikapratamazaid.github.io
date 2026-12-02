@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f2239">
 <title>Andika Pratama Zaid</title>
 <meta name="description" content="Official personal website of Andika Pratama Zaid, business development professional and founder from Indonesia.">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -20,6 +21,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
+  html{background:#0f2239}
   body{font-family:'Roboto',sans-serif;color:var(--ink);background:#fff}
   img{display:block;max-width:100%}
   a{text-decoration:none}
@@ -103,10 +105,13 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 960px){
-    .header-in{padding:16px 20px}
-    nav{gap:22px}
-    nav a{font-size:14px}
-    .hero-in{flex-direction:column-reverse;align-items:center;padding:110px 20px 0;min-height:0}
+    .header-in{padding:14px 16px}
+    .header-in .logo img{height:34px}
+    nav{gap:16px}
+    nav a{font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
+    .hero-in{flex-direction:column-reverse;align-items:center;padding:96px 20px 0;min-height:0}
+    .hero-photo img{height:auto}
+    .about-photo img{height:auto}
     .hero-text{text-align:center;padding:0 0 40px}
     .hero-name{font-size:28px}
     .hero-statement{font-size:31px}
