@@ -440,6 +440,21 @@ svg.ic{overflow:visible}
   @keyframes plPulse{0%,100%{opacity:.5}50%{opacity:1}}
   #preloader.done{opacity:0;visibility:hidden}
   @media (prefers-reduced-motion:reduce){#preloader{display:none}}
+
+  /* Portofolio Unggulan ringkas */
+  #portfolio{padding:38px 0}
+  #portfolio .sh{font-size:clamp(23px,3.4vw,30px);margin-bottom:16px}
+  #portfolio .subh{font-size:17px;margin:2px 0 10px}
+  #portfolio .grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+  #portfolio .th2{padding:11px 12px 0;gap:7px}
+  #portfolio .tic{width:25px;height:25px;border-radius:7px}
+  #portfolio .cb{padding:9px 12px 12px;gap:6px}
+  #portfolio .cb h3{font-size:15px;line-height:1.3}
+  #portfolio .cb p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #portfolio .meta{gap:5px}
+  #portfolio .meta span{font-size:11px;padding:1px 7px}
+  #portfolio .go{font-size:12.5px}
+  @media (max-width:560px){#portfolio .grid{grid-template-columns:1fr 1fr;gap:10px}#portfolio .cb p{-webkit-line-clamp:3}}
 </style>
 </head>
 <body>
@@ -501,7 +516,7 @@ svg.ic{overflow:visible}
 <section id="portfolio"><div class="w">
 <h2 class="sh" data-id="Portofolio Unggulan" data-en="Featured Portfolio"><svg class="ic"><use href="#i-folder"/></svg>Portofolio Unggulan</h2>
 <h3 class="subh"><svg class="ic"><use href="#i-cpu"/></svg>AI</h3><div class="grid" id="feat-ai"></div>
-<h3 class="subh" style="margin-top:34px"><svg class="ic"><use href="#i-chart"/></svg>Data</h3><div class="grid" id="feat-data"></div>
+<h3 class="subh" style="margin-top:22px"><svg class="ic"><use href="#i-chart"/></svg>Data</h3><div class="grid" id="feat-data"></div>
 </div></section>
 
 <section id="projects" class="alt"><div class="w">
