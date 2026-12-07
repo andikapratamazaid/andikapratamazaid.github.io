@@ -85,6 +85,7 @@ h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;line-height:1.15;margin:
 .cb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cb h3{margin:0;font-size:17px;line-height:1.3}
 .cb p{margin:0;color:var(--mut);font-size:14px}
+.cb .cap{font-size:13px;font-weight:600;line-height:1.5;color:var(--tx);border-left:3px solid var(--or);padding-left:9px}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .meta span{font-size:12px;border:1px solid var(--ln);border-radius:6px;padding:2px 8px;color:var(--mut)}
 .meta .st{border-color:var(--or);color:var(--or);font-weight:700}
@@ -675,7 +676,7 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function card(p){
   var m=p.tech.map(function(x){return "<span>"+esc(x)+"</span>"}).join("")+"<span>"+esc(CAT[p.cat])+"</span>"+(p.st?'<span class="st">'+esc(p.st)+"</span>":"");
   var a=p.u?'<a class="go" href="'+p.u+'" target="_blank" rel="noopener">'+p.l+IC("arrow-up-right")+"</a>":"";if(p.u2)a+='<a class="go" href="'+p.u2+'" target="_blank" rel="noopener">'+p.l2+IC("arrow-up-right")+"</a>";
-  return '<article class="card"><div class="th2"><span class="tic '+CN[p.cat]+'">'+IC(CI[p.cat])+'</span><span class="tcat">'+esc(CAT[p.cat])+'</span></div><div class="cb"><h3>'+esc(p.t)+"</h3><p>"+esc(p.d)+'</p><div class="meta">'+m+"</div></div>"+a+"</article>";
+  return '<article class="card"><div class="th2"><span class="tic '+CN[p.cat]+'">'+IC(CI[p.cat])+'</span><span class="tcat">'+esc(CAT[p.cat])+'</span></div><div class="cb"><h3>'+esc(p.t)+"</h3>"+(p.cl?'<div class="cap">'+esc(p.cl)+"</div>":"")+"<p>"+esc(p.d)+'</p><div class="meta">'+m+"</div></div>"+a+"</article>";
 }
 document.getElementById("skills").innerHTML=SK.map(function(s){return "<li>"+IC(s[0])+s[1]+"</li>"}).join("");
 document.getElementById("feat-ai").innerHTML=P.filter(function(p){return p.f&&p.cat=="ai"}).slice(0,3).map(card).join("");
